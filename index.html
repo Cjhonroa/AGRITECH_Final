@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agritech – Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+:root {
+    --green: #1a9e3f;
+    --greenDark: #137a30;
+    --greenLight: #e8f8ed;
+    --greenMid: #d0f0da;
+    --orange: #f97316;
+    --orangeLight: #fff4ec;
+    --yellow: #fbbf24;
+    --red: #ef4444;
+    --textDark: #1a2e1c;
+    --textMid: #4b5e4d;
+    --textLight: #8a9e8c;
+    --white: #ffffff;
+    --bgPage: #f2faf4;
+    --cardShadow: 0 2px 12px rgba(26, 158, 63, 0.09);
+    --radius: 16px;
+    --radiusSm: 10px;
+    --navH: 64px;
+    --font: 'Nunito', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bgPage);
+    color: var(--textDark);
+    padding-bottom: calc(var(--navH) + 16px);
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--greenDark) 100%);
+    padding: 20px 20px 70px;
+    position: relative;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+
+.headerGreeting {
+    color: var(--white);
+}
+
+.headerGreeting h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.headerGreeting p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+.notifBtn {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.notifBtn:hover {
+    background: rgba(255, 255, 255, 0.30);
+}
+
+.notifDot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    background: #ff4444;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+}
+
+.searchWrap {
+    margin: -38px 16px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 14px 14px 14px 46px;
+    border: 2px solid var(--greenMid);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    background: var(--white);
+    color: var(--textDark);
+    outline: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.searchInput:focus {
+    border-color: var(--green);
+    box-shadow: 0 4px 20px rgba(26, 158, 63, 0.18);
+}
+
+.searchIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--textLight);
+}
+
+.pageContent {
+    padding: 18px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sectionLabel {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--textDark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sectionLabelLink {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.weatherCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--cardShadow);
+    border: 1.5px solid var(--greenMid);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.weatherLeft {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.weatherIcon {
+    width: 52px;
+    height: 52px;
+    background: var(--greenLight);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.weatherLocation {
+    font-size: 0.75rem;
+    color: var(--textLight);
+    margin-bottom: 2px;
+}
+
+.weatherTitle {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.weatherBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--greenLight);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 5px;
+}
+
+.weatherRight {
+    text-align: right;
+}
+
+.weatherTemp {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+}
+
+.weatherHumidity {
+    font-size: 0.75rem;
+    color: var(--textLight);
+    margin-top: 3px;
+}
+
+.quickGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.quickCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: var(--cardShadow);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.quickCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 158, 63, 0.14);
+    border-color: var(--greenMid);
+}
+
+.quickCard:active {
+    transform: scale(0.97);
+}
+
+.quickCardIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.iconGreen {
+    background: var(--green);
+    color: var(--white);
+}
+
+.iconBlue {
+    background: #3b82f6;
+    color: var(--white);
+}
+
+.iconOrange {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.iconTeal {
+    background: #0d9488;
+    color: var(--white);
+}
+
+.quickCardLabel {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--textDark);
+}
+
+.quickCardDesc {
+    font-size: 0.75rem;
+    color: var(--textMid);
+    line-height: 1.4;
+    margin-top: -4px;
+}
+
+.priceStrip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.priceStrip::-webkit-scrollbar {
+    display: none;
+}
+
+.priceChip {
+    flex-shrink: 0;
+    background: var(--white);
+    border-radius: var(--radiusSm);
+    padding: 12px 16px;
+    box-shadow: var(--cardShadow);
+    border: 1.5px solid var(--greenMid);
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.priceChipIcon {
+    font-size: 1.2rem;
+}
+
+.priceChipName {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--textDark);
+}
+
+.priceChipSub {
+    font-size: 0.68rem;
+    color: var(--textLight);
+}
+
+.priceChipBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+}
+
+.priceChipValue {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--textDark);
+}
+
+.changeUp {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.changeDown {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.productCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--cardShadow);
+    border: 1.5px solid var(--greenMid);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.productCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 158, 63, 0.14);
+}
+
+.productThumb {
+    width: 60px;
+    height: 60px;
+    background: var(--greenLight);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.productInfo {
+    flex: 1;
+}
+
+.productName {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.productSeller {
+    font-size: 0.75rem;
+    color: var(--textLight);
+    margin: 2px 0 4px;
+}
+
+.productPrice {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--green);
+}
+
+.productMeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.starBadge {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--textMid);
+}
+
+.addBtn {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.addBtn:hover {
+    background: var(--greenDark);
+}
+
+.supplierBanner {
+    background: linear-gradient(135deg, var(--orange) 0%, #ea580c 100%);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.supplierBanner::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+}
+
+.supplierBannerIcon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.supplierBannerText {
+    flex: 1;
+}
+
+.supplierBannerText h3 {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.supplierBannerText p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.78rem;
+    margin-top: 3px;
+}
+
+.supplierBtn {
+    background: var(--white);
+    color: var(--orange);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: var(--font);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.supplierBtn:hover {
+    opacity: 0.9;
+}
+
+.bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--navH);
+    background: var(--white);
+    border-top: 1.5px solid var(--greenMid);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.navItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font);
+    color: var(--textLight);
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: color 0.15s;
+    text-decoration: none;
+    padding: 8px 0;
+}
+
+.navItem.active {
+    color: var(--green);
+}
+
+.navIcon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.navItemCenter {
+    position: relative;
+    top: -14px;
+}
+
+.navCenterCircle {
+    width: 50px;
+    height: 50px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(26, 158, 63, 0.4);
+}
+
+.toast {
+    position: fixed;
+    bottom: calc(var(--navH) + 16px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--textDark);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="headerTop">
+            <div class="headerGreeting">
+                <h1>Welcome Back! 👋</h1>
+                <p>Juan Dela Cruz</p>
+            </div>
+
+            <button class="notifBtn" aria-label="Notifications">
+                🔔
+                <span class="notifDot"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="searchWrap">
+        <span class="searchIcon">🔍</span>
+
+        <input type="search" class="searchInput" placeholder="Search crops, farmers, stores..." aria-label="Search" />
+    </div>
+
+    <main class="pageContent">
+
+        <div>
+            <p class="sectionLabel">Today's Weather</p>
+            <div class="weatherCard">
+                <div class="weatherLeft">
+                    <div class="weatherIcon">⛅</div>
+                    <div>
+                        <p class="weatherLocation">📍 Davao City, Mindanao</p>
+                        <p class="weatherTitle">Partly Sunny</p>
+
+                        <span class="weatherBadge">✅ Good for planting</span>
+                    </div>
+                </div>
+                <div class="weatherRight">
+                    <p class="weatherTemp">28°C</p>
+                    <p class="weatherHumidity">💧 60% humidity</p>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <p class="sectionLabel">Quick Actions</p>
+
+            <div class="quickGrid">
+                <a href="marketplace.html" class="quickCard">
+                    <div class="quickCardIcon iconGreen">🛒</div>
+                    <div>
+                        <p class="quickCardLabel">Marketplace</p>
+                        <p class="quickCardDesc">Buy &amp; sell crops</p>
+                    </div>
+                </a>
+                <a href="storesPage.html" class="quickCard">
+                    <div class="quickCardIcon iconBlue">🗺️</div>
+                    <div>
+                        <p class="quickCardLabel">Nearby Stores</p>
+                        <p class="quickCardDesc">Find stores near you</p>
+                    </div>
+                </a>
+                <a href="#" class="quickCard">
+                    <div class="quickCardIcon iconOrange">📖</div>
+                    <div>
+                        <p class="quickCardLabel">Farmer Guide</p>
+                        <p class="quickCardDesc">Tips &amp; tutorials</p>
+                    </div>
+                </a>
+                <a href="crops.html" class="quickCard">
+                    <div class="quickCardIcon iconTeal">🌱</div>
+                    <div>
+                        <p class="quickCardLabel">My Crops</p>
+                        <p class="quickCardDesc">Track your harvest</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <p class="sectionLabel">
+                Daily Crop Prices
+                <a href="#" class="sectionLabelLink">See all →</a>
+            </p>
+
+            <div class="priceStrip" role="list">
+                <div class="priceChip" role="listitem">
+                    <span class="priceChipIcon">🍅</span>
+                    <p class="priceChipName">Tomato</p>
+                    <p class="priceChipSub">Per kilogram</p>
+                    <div class="priceChipBottom">
+                        <span class="priceChipValue">₱45</span>
+                        <span class="changeUp">▲ +5%</span>
+                    </div>
+                </div>
+                <div class="priceChip" role="listitem">
+                    <span class="priceChipIcon">🌾</span>
+                    <p class="priceChipName">Rice</p>
+                    <p class="priceChipSub">Per kilogram</p>
+                    <div class="priceChipBottom">
+                        <span class="priceChipValue">₱52</span>
+                        <span class="changeUp">▲ +2%</span>
+                    </div>
+                </div>
+                <div class="priceChip" role="listitem">
+                    <span class="priceChipIcon">🌽</span>
+                    <p class="priceChipName">Corn</p>
+                    <p class="priceChipSub">Per kilogram</p>
+                    <div class="priceChipBottom">
+                        <span class="priceChipValue">₱38</span>
+                        <span class="changeDown">▼ -3%</span>
+                    </div>
+                </div>
+                <div class="priceChip" role="listitem">
+                    <span class="priceChipIcon">🥬</span>
+                    <p class="priceChipName">Cabbage</p>
+                    <p class="priceChipSub">Per kilogram</p>
+                    <div class="priceChipBottom">
+                        <span class="priceChipValue">₱28</span>
+                        <span class="changeUp">▲ +1%</span>
+                    </div>
+                </div>
+                <div class="priceChip" role="listitem">
+                    <span class="priceChipIcon">🧅</span>
+                    <p class="priceChipName">Onion</p>
+                    <p class="priceChipSub">Per kilogram</p>
+                    <div class="priceChipBottom">
+                        <span class="priceChipValue">₱110</span>
+                        <span class="changeDown">▼ -6%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <p class="sectionLabel">
+                Featured Products
+                <a href="#" class="sectionLabelLink">See all →</a>
+            </p>
+
+
+            <a href="#" class="productCard">
+                <div class="productThumb">🍅</div>
+                <div class="productInfo">
+                    <p class="productName">Fresh Tomatoes</p>
+                    <p class="productSeller">by Juan Santos</p>
+                    <p class="productPrice">₱45/kg</p>
+                </div>
+                <div class="productMeta">
+                    <span class="starBadge">⭐ 4.8</span>
+
+                    <button class="addBtn" onclick="addToCart(event, 'Fresh Tomatoes')" aria-label="Add Fresh Tomatoes to cart">+</button>
+                </div>
+            </a>
+
+            <a href="#" class="productCard">
+                <div class="productThumb">🌾</div>
+                <div class="productInfo">
+                    <p class="productName">Organic Rice</p>
+                    <p class="productSeller">by Maria Cruz</p>
+                    <p class="productPrice">₱52/kg</p>
+                </div>
+                <div class="productMeta">
+                    <span class="starBadge">⭐ 4.9</span>
+                    <button class="addBtn" onclick="addToCart(event, 'Organic Rice')" aria-label="Add Organic Rice to cart">+</button>
+                </div>
+            </a>
+
+            <a href="#" class="productCard">
+                <div class="productThumb">🌽</div>
+                <div class="productInfo">
+                    <p class="productName">Sweet Corn</p>
+                    <p class="productSeller">by Pedro Garcia</p>
+                    <p class="productPrice">₱38/kg</p>
+                </div>
+                <div class="productMeta">
+                    <span class="starBadge">⭐ 4.7</span>
+                    <button class="addBtn" onclick="addToCart(event, 'Sweet Corn')" aria-label="Add Sweet Corn to cart">+</button>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="supplierBanner">
+            <span class="supplierBannerIcon">🏪</span>
+            <div class="supplierBannerText">
+                <h3>Recommended Suppliers</h3>
+                <p>Find quality seeds and fertilizers near you</p>
+            </div>
+            <button class="supplierBtn" onclick="location.href='#'">Explore Stores</button>
+        </div>
+
+    </main>
+
+    <nav class="bottomNav" aria-label="Main navigation">
+        <a href="index.html" class="navItem active" aria-current="page">
+            <span class="navIcon">🏠</span> Home
+        </a>
+        <a href="marketplace.html" class="navItem">
+            <span class="navIcon">🛒</span> Market
+        </a>
+        <a href="storesPage.html" class="navItem">
+            <span class="navIcon">🗺️</span> Stores
+        </a>
+        <a href="crops.html" class="navItem">
+            <span class="navIcon">🌱</span> Crops
+        </a>
+        <a href="farmer-messages.html" class="navItem">
+            <span class="navIcon">💬</span> Chat
+        </a>
+
+        <a href="weatherPage.html" class="navItem" aria-current="page">
+            <div class="navIcon">&#x26C5;</div>
+            <div class="nav-label">Weather</div>
+        </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        function addToCart(event, name) {
+
+            event.stopPropagation();
+            event.preventDefault();
+
+            showToast('✅ ' + name + ' added to cart!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+        document.querySelectorAll('.navItem').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.navItem').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

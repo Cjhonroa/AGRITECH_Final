@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agritech - Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <style>
+:root {
+    --green: #1a9e3f;
+    --greenDark: #137a30;
+    --greenLight: #e8f8ed;
+    --greenMid: #d0f0da;
+    --blue: #2563eb;
+    --blueLight: #eff6ff;
+    --orange: #f97316;
+    --red: #ef4444;
+    --textDark: #1a2e1c;
+    --textMid: #4b5e4d;
+    --textLight: #8a9e8c;
+    --white: #ffffff;
+    --bgPage: #f2faf4;
+    --shadow: 0 2px 12px rgba(26, 158, 63, 0.09);
+    --radius: 16px;
+    --radiusSm: 10px;
+    --navH: 64px;
+    --font: 'Nunito', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bgPage);
+    color: var(--textDark);
+    padding-bottom: calc(var(--navH) + 16px);
+    min-height: 100vh;
+}
+
+
+/* HEADER */
+
+.header {
+    padding: 24px 20px 32px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a9e3f 0%, #0891b2 100%);
+}
+
+.headerOrb {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.orb1 {
+    width: 160px;
+    height: 160px;
+    top: -50px;
+    right: -30px;
+}
+
+.orb2 {
+    width: 90px;
+    height: 90px;
+    bottom: -20px;
+    left: 20px;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.headerTitle {
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.headerSub {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    margin-top: 3px;
+}
+
+.refreshBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    color: var(--white);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.refreshBtn:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+
+/* BIG WEATHER DISPLAY */
+
+.currentWeather {
+    text-align: center;
+    position: relative;
+}
+
+.bigEmoji {
+    font-size: 5rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bigTemp {
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+}
+
+.bigDesc {
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 8px 0 4px;
+}
+
+.bigLocation {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 14px;
+}
+
+.advicePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 8px 18px;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+
+/* PAGE BODY */
+
+.pageBody {
+    padding: 18px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--textDark);
+    margin-bottom: 10px;
+}
+
+
+/* STATS GRID */
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.statCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--greenMid);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.statIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.statLabel {
+    font-size: 0.7rem;
+    color: var(--textLight);
+    font-weight: 700;
+}
+
+.statValue {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--textDark);
+    margin-top: 2px;
+}
+
+
+/* HOURLY SCROLL */
+
+.hourlyRow {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.hourlyRow::-webkit-scrollbar {
+    display: none;
+}
+
+.hourChip {
+    flex-shrink: 0;
+    background: var(--white);
+    border-radius: var(--radiusSm);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--greenMid);
+    text-align: center;
+    min-width: 70px;
+}
+
+.hourChip.now {
+    border-color: var(--green);
+    background: var(--greenLight);
+}
+
+.hourTime {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--textLight);
+    margin-bottom: 5px;
+}
+
+.now .hourTime {
+    color: var(--green);
+}
+
+.hourEmoji {
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.hourTemp {
+    font-size: 0.88rem;
+    font-weight: 900;
+}
+
+.hourRain {
+    font-size: 0.65rem;
+    color: var(--blue);
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+
+/* 7-DAY FORECAST */
+
+.forecastCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--greenMid);
+    overflow: hidden;
+}
+
+.forecastRow {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--greenMid);
+    gap: 10px;
+}
+
+.forecastRow:last-child {
+    border-bottom: none;
+}
+
+.forecastRow:hover {
+    background: var(--greenLight);
+}
+
+.fDay {
+    font-size: 0.88rem;
+    font-weight: 800;
+    width: 82px;
+    flex-shrink: 0;
+}
+
+.fEmoji {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.fDesc {
+    font-size: 0.75rem;
+    color: var(--textMid);
+    flex: 1;
+}
+
+.fRain {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--blueLight);
+    padding: 2px 7px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.fTemps {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.fHi {
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.fLo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--textLight);
+}
+
+
+/* FARMING ADVISORY */
+
+.advisoryBox {
+    background: var(--green);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.advisoryBox::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.advisoryTitle {
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.advisoryItem {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-size: 0.83rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advisoryItem:last-child {
+    margin-bottom: 0;
+}
+
+
+/* BOTTOM NAV */
+
+.bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--navH);
+    background: var(--white);
+    border-top: 1.5px solid var(--greenMid);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.navItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: none;
+    background: none;
+    font-family: var(--font);
+    color: var(--textLight);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: color 0.15s;
+}
+
+.navItem .active {
+    color: var(--green)
+}
+
+.navIcon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: calc(var(--navH) + 16px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--textDark);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="mainHeader">
+        <div class="headerOrb orb1"></div>
+        <div class="headerOrb orb2"></div>
+
+        <div class="headerTop">
+            <div>
+                <p class="headerTitle">Weather Forecast</p>
+                <p class="headerSub" id="lastUpdated">Fetching data...</p>
+            </div>
+            <button class="refreshBtn" onclick="loadWeather()" aria-label="Refresh">
+      &#x1F504;
+    </button>
+        </div>
+
+        <div class="currentWeather">
+            <span class="bigEmoji" id="bigEmoji">&#x23F3;</span>
+            <p class="bigTemp" id="bigTemp">--°C</p>
+            <p class="bigDesc" id="bigDesc">Loading...</p>
+            <p class="bigLocation">&#x1F4CD; Davao City, Mindanao</p>
+            <div class="advicePill" id="advicePill">Checking conditions...</div>
+        </div>
+    </header>
+
+    <!-- PAGE BODY -->
+    <main class="pageBody">
+
+        <!-- CURRENT CONDITIONS -->
+        <div>
+            <p class="sectionTitle">Current Conditions</p>
+            <div class="statsGrid">
+                <div class="statCard">
+                    <div class="statIcon" style="background:#eff6ff;">&#x1F4A7;</div>
+                    <div>
+                        <p class="statLabel">Humidity</p>
+                        <p class="statValue" id="sHumidity">--%</p>
+                    </div>
+                </div>
+                <div class="statCard">
+                    <div class="statIcon" style="background:#fef3c7;">&#x1F32C;&#xFE0F;</div>
+                    <div>
+                        <p class="statLabel">Wind Speed</p>
+                        <p class="statValue" id="sWind">-- km/h</p>
+                    </div>
+                </div>
+                <div class="statCard">
+                    <div class="statIcon" style="background:#fef9c3;">&#x2600;&#xFE0F;</div>
+                    <div>
+                        <p class="statLabel">UV Index</p>
+                        <p class="statValue" id="sUV">--</p>
+                    </div>
+                </div>
+                <div class="statCard">
+                    <div class="statIcon" style="background:#eff6ff;">&#x1F327;&#xFE0F;</div>
+                    <div>
+                        <p class="statLabel">Rain Chance</p>
+                        <p class="statValue" id="sRain">--%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOURLY -->
+        <div>
+            <p class="sectionTitle">Today — Hourly</p>
+            <div class="hourlyRow" id="hourlyRow"></div>
+        </div>
+
+        <!-- 7-DAY FORECAST -->
+        <div>
+            <p class="sectionTitle">7-Day Forecast</p>
+            <div class="forecastCard" id="forecastList"></div>
+        </div>
+
+        <!-- FARMING ADVISORY -->
+        <div class="advisoryBox">
+            <p class="advisoryTitle">&#x1F33E; Farming Advisory</p>
+            <div id="advisoryItems"></div>
+        </div>
+
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottomNav" aria-label="Main navigation">
+        <a href="index.html" class="navItem">
+            <span class="navIcon">&#x1F3E0;</span>Home
+        </a>
+        <a href="marketplace.html" class="navItem">
+            <span class="navIcon">&#x1F6D2;</span>Market
+        </a>
+        <a href="storesPage.html" class="navItem">
+            <span class="navIcon">&#x1F5FA;&#xFE0F;</span>Stores
+        </a>
+        <a href="crops.html" class="navItem">
+            <span class="navIcon">&#x1F331;</span>Crops
+        </a>
+        <a href="farmer-messages.html" class="navItem">
+            <span class="navIcon">💬</span> Chat
+        </a>
+        <a href="weatherPage.html" class="navItem active" aria-current="page">
+            <span class="navIcon">&#x26C5;</span>Weather
+        </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ── COORDINATES: Davao City ──────────────────────── */
+        var LAT = 7.07;
+        var LON = 125.61;
+
+        var API_URL =
+            'https://api.open-meteo.com/v1/forecast' +
+            '?latitude=' + LAT + '&longitude=' + LON +
+            '&current=temperature_2m,relative_humidity_2m,' +
+            'wind_speed_10m,weather_code,precipitation_probability' +
+            '&hourly=temperature_2m,precipitation_probability,weather_code' +
+            '&daily=weather_code,temperature_2m_max,temperature_2m_min,' +
+            'precipitation_probability_max' +
+            '&timezone=Asia%2FManila' +
+            '&forecast_days=7';
+
+        /* ── WMO WEATHER CODE MAP ─────────────────────────── */
+        var WMO = {
+            0: {
+                e: '☀️',
+                d: 'Clear Sky',
+                advice: 'excellent'
+            },
+            1: {
+                e: '🌤️',
+                d: 'Mainly Clear',
+                advice: 'excellent'
+            },
+            2: {
+                e: '⛅',
+                d: 'Partly Cloudy',
+                advice: 'good'
+            },
+            3: {
+                e: '☁️',
+                d: 'Overcast',
+                advice: 'good'
+            },
+            45: {
+                e: '🌫️',
+                d: 'Foggy',
+                advice: 'fair'
+            },
+            48: {
+                e: '🌫️',
+                d: 'Icy Fog',
+                advice: 'fair'
+            },
+            51: {
+                e: '🌦️',
+                d: 'Light Drizzle',
+                advice: 'fair'
+            },
+            53: {
+                e: '🌦️',
+                d: 'Drizzle',
+                advice: 'poor'
+            },
+            55: {
+                e: '🌧️',
+                d: 'Heavy Drizzle',
+                advice: 'poor'
+            },
+            61: {
+                e: '🌧️',
+                d: 'Light Rain',
+                advice: 'fair'
+            },
+            63: {
+                e: '🌧️',
+                d: 'Moderate Rain',
+                advice: 'poor'
+            },
+            65: {
+                e: '🌧️',
+                d: 'Heavy Rain',
+                advice: 'poor'
+            },
+            80: {
+                e: '🌦️',
+                d: 'Rain Showers',
+                advice: 'fair'
+            },
+            81: {
+                e: '🌧️',
+                d: 'Heavy Showers',
+                advice: 'poor'
+            },
+            95: {
+                e: '⛈️',
+                d: 'Thunderstorm',
+                advice: 'poor'
+            },
+            99: {
+                e: '⛈️',
+                d: 'Heavy Thunderstorm',
+                advice: 'poor'
+            }
+        };
+
+        function getWMO(code) {
+            if (WMO[code]) {
+                return WMO[code];
+            }
+            return {
+                e: '🌡️',
+                d: 'Unknown',
+                advice: 'good'
+            };
+        }
+
+        /* ── FARMING ADVICE CONTENT ───────────────────────── */
+        var ADVICE = {
+            excellent: {
+                pill: '✅ Excellent for farming!',
+                items: [
+                    '🌱 Great day to plant or transplant seedlings',
+                    '🚜 Perfect conditions for all field work',
+                    '💧 Water crops early in the morning',
+                    '🌾 Good day to harvest mature crops'
+                ]
+            },
+            good: {
+                pill: '👍 Good farming conditions',
+                items: [
+                    '🌿 Suitable for most field activities',
+                    '🧪 Apply fertilizer before any rain arrives',
+                    '🔍 Inspect crops for pests and disease',
+                    '💧 Check soil moisture levels'
+                ]
+            },
+            fair: {
+                pill: '⚠️ Fair — Plan carefully',
+                items: [
+                    '🏠 Delay planting until conditions improve',
+                    '🌿 Protect young seedlings from the rain',
+                    '🚜 Postpone heavy field machinery work',
+                    '📦 Check storage areas for leaks'
+                ]
+            },
+            poor: {
+                pill: '🚫 Poor — Stay safe today',
+                items: [
+                    '🏠 Stay indoors — dangerous weather outside',
+                    '🌊 Check drainage around your fields',
+                    '🔒 Secure all equipment and tools',
+                    '📞 Monitor for flood warnings in your area'
+                ]
+            }
+        };
+
+        /* ── DAY LABEL HELPER ─────────────────────────────── */
+        function getDayLabel(dateStr, index) {
+            if (index === 0) {
+                return 'Today';
+            }
+            if (index === 1) {
+                return 'Tomorrow';
+            }
+            var d = new Date(dateStr + 'T12:00:00');
+            return d.toLocaleDateString('en-US', {
+                weekday: 'long'
+            });
+        }
+
+        /* ── SAFE NUMBER HELPER ───────────────────────────── */
+        /*
+          This replaces the ?? operator that was breaking.
+          If the value is null or undefined, it returns the fallback.
+        */
+        function safe(value, fallback) {
+            if (value === null || value === undefined) {
+                return fallback;
+            }
+            return value;
+        }
+
+        /* ── LOAD WEATHER (fetches real data) ────────────── */
+        function loadWeather() {
+            document.getElementById('lastUpdated').textContent = 'Updating...';
+
+            fetch(API_URL)
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    updateCurrent(data);
+                    buildHourly(data);
+                    buildForecast(data);
+
+                    var now = new Date().toLocaleTimeString('en-PH', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    document.getElementById('lastUpdated').textContent =
+                        '📍 Davao City · Updated ' + now;
+
+                    showToast('✅ Weather updated!');
+                })
+                .catch(function() {
+                    showFallback();
+                    showToast('⚠️ No internet. Showing sample data.');
+                });
+        }
+
+        /* ── UPDATE CURRENT WEATHER ──────────────────────── */
+        function updateCurrent(data) {
+            var c = data.current;
+            var info = getWMO(c.weather_code);
+            var adv = ADVICE[info.advice];
+
+            document.getElementById('bigEmoji').textContent = info.e;
+            document.getElementById('bigTemp').textContent =
+                Math.round(c.temperature_2m) + '°C';
+            document.getElementById('bigDesc').textContent = info.d;
+            document.getElementById('advicePill').textContent = adv.pill;
+
+            document.getElementById('sHumidity').textContent =
+                safe(c.relative_humidity_2m, '--') + '%';
+            document.getElementById('sWind').textContent =
+                Math.round(safe(c.wind_speed_10m, 0)) + ' km/h';
+            document.getElementById('sRain').textContent =
+                safe(c.precipitation_probability, '--') + '%';
+
+            var uvText = 'Low (2)';
+            if (c.weather_code <= 1) {
+                uvText = 'High (8)';
+            } else if (c.weather_code <= 3) {
+                uvText = 'Moderate (5)';
+            }
+            document.getElementById('sUV').textContent = uvText;
+
+            document.getElementById('advisoryItems').innerHTML =
+                adv.items.map(function(item) {
+                    return '<div class="advisoryItem">' + item + '</div>';
+                }).join('');
+        }
+
+        /* ── BUILD HOURLY STRIP ───────────────────────────── */
+        function buildHourly(data) {
+            var times = data.hourly.time;
+            var temps = data.hourly.temperature_2m;
+            var rains = data.hourly.precipitation_probability;
+            var codes = data.hourly.weather_code;
+
+            var nowHour = new Date().getHours();
+            var html = '';
+            var end = nowHour + 24;
+            if (end > times.length) {
+                end = times.length;
+            }
+
+            for (var i = nowHour; i < end; i++) {
+                var timeLabel = new Date(times[i]).toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                var info = getWMO(codes[i]);
+                var isNow = (i === nowHour);
+
+                html +=
+                    '<div class="hourChip ' + (isNow ? 'now' : '') + '">' +
+                    '<p class="hourTime">' + (isNow ? 'Now' : timeLabel) + '</p>' +
+                    '<p class="hourEmoji">' + info.e + '</p>' +
+                    '<p class="hourTemp">' + Math.round(temps[i]) + '°</p>' +
+                    '<p class="hourRain">💧' + rains[i] + '%</p>' +
+                    '</div>';
+            }
+
+            document.getElementById('hourlyRow').innerHTML = html;
+        }
+
+        /* ── BUILD 7-DAY FORECAST ────────────────────────── */
+        function buildForecast(data) {
+            var days = data.daily.time;
+            var codes = data.daily.weather_code;
+            var highs = data.daily.temperature_2m_max;
+            var lows = data.daily.temperature_2m_min;
+            var rains = data.daily.precipitation_probability_max;
+
+            var html = '';
+
+            for (var i = 0; i < days.length; i++) {
+                var info = getWMO(codes[i]);
+                var label = getDayLabel(days[i], i);
+
+                html +=
+                    '<div class="forecastRow">' +
+                    '<span class="fDay">' + label + '</span>' +
+                    '<span class="fEmoji">' + info.e + '</span>' +
+                    '<span class="fDesc">' + info.d + '</span>' +
+                    '<span class="fRain">💧' + rains[i] + '%</span>' +
+                    '<div class="fTemps">' +
+                    '<span class="fHi">' + Math.round(highs[i]) + '°</span>' +
+                    '<span class="fLo">' + Math.round(lows[i]) + '°</span>' +
+                    '</div>' +
+                    '</div>';
+            }
+
+            document.getElementById('forecastList').innerHTML = html;
+        }
+
+        /* ── FALLBACK (shown when offline) ───────────────── */
+        function showFallback() {
+            document.getElementById('bigEmoji').textContent = '⛅';
+            document.getElementById('bigTemp').textContent = '28°C';
+            document.getElementById('bigDesc').textContent = 'Partly Cloudy';
+            document.getElementById('sHumidity').textContent = '72%';
+            document.getElementById('sWind').textContent = '14 km/h';
+            document.getElementById('sRain').textContent = '30%';
+            document.getElementById('sUV').textContent = 'Moderate (5)';
+
+            var adv = ADVICE['good'];
+            document.getElementById('advicePill').textContent = adv.pill;
+            document.getElementById('advisoryItems').innerHTML =
+                adv.items.map(function(item) {
+                    return '<div class="advisoryItem">' + item + '</div>';
+                }).join('');
+
+            var hours = [{
+                t: 'Now',
+                e: '⛅',
+                temp: 28,
+                rain: 30
+            }, {
+                t: '1 PM',
+                e: '⛅',
+                temp: 29,
+                rain: 25
+            }, {
+                t: '2 PM',
+                e: '🌤️',
+                temp: 30,
+                rain: 20
+            }, {
+                t: '3 PM',
+                e: '🌤️',
+                temp: 30,
+                rain: 18
+            }, {
+                t: '4 PM',
+                e: '🌦️',
+                temp: 28,
+                rain: 45
+            }, {
+                t: '5 PM',
+                e: '🌧️',
+                temp: 26,
+                rain: 70
+            }, {
+                t: '6 PM',
+                e: '🌧️',
+                temp: 25,
+                rain: 65
+            }, {
+                t: '7 PM',
+                e: '⛅',
+                temp: 24,
+                rain: 30
+            }, {
+                t: '8 PM',
+                e: '☁️',
+                temp: 23,
+                rain: 20
+            }];
+
+            document.getElementById('hourlyRow').innerHTML =
+                hours.map(function(h, i) {
+                    return (
+                        '<div class="hourChip ' + (i === 0 ? 'now' : '') + '">' +
+                        '<p class="hourTime">' + h.t + '</p>' +
+                        '<p class="hourEmoji">' + h.e + '</p>' +
+                        '<p class="hourTemp">' + h.temp + '°</p>' +
+                        '<p class="hourRain">💧' + h.rain + '%</p>' +
+                        '</div>'
+                    );
+                }).join('');
+
+            var fdays = [{
+                d: 'Today',
+                e: '⛅',
+                desc: 'Partly Cloudy',
+                hi: 30,
+                lo: 23,
+                rain: 30
+            }, {
+                d: 'Tomorrow',
+                e: '🌧️',
+                desc: 'Rain Showers',
+                hi: 27,
+                lo: 22,
+                rain: 75
+            }, {
+                d: 'Wednesday',
+                e: '🌦️',
+                desc: 'Light Rain',
+                hi: 28,
+                lo: 22,
+                rain: 60
+            }, {
+                d: 'Thursday',
+                e: '🌤️',
+                desc: 'Mainly Clear',
+                hi: 31,
+                lo: 23,
+                rain: 15
+            }, {
+                d: 'Friday',
+                e: '☀️',
+                desc: 'Clear Sky',
+                hi: 33,
+                lo: 24,
+                rain: 5
+            }, {
+                d: 'Saturday',
+                e: '⛅',
+                desc: 'Partly Cloudy',
+                hi: 30,
+                lo: 23,
+                rain: 25
+            }, {
+                d: 'Sunday',
+                e: '🌧️',
+                desc: 'Heavy Rain',
+                hi: 26,
+                lo: 21,
+                rain: 85
+            }];
+
+            document.getElementById('forecastList').innerHTML =
+                fdays.map(function(d) {
+                    return (
+                        '<div class="forecastRow">' +
+                        '<span class="fDay">' + d.d + '</span>' +
+                        '<span class="fEmoji">' + d.e + '</span>' +
+                        '<span class="fDesc">' + d.desc + '</span>' +
+                        '<span class="fRain">💧' + d.rain + '%</span>' +
+                        '<div class="fTemps">' +
+                        '<span class="fHi">' + d.hi + '°</span>' +
+                        '<span class="fLo">' + d.lo + '°</span>' +
+                        '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+            document.getElementById('lastUpdated').textContent =
+                '📍 Davao City · Sample data (offline)';
+        }
+
+        /* ── TOAST ────────────────────────────────────────── */
+        function showToast(message) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        /* ── START ────────────────────────────────────────── */
+        loadWeather();
+    </script>
+</body>
+
+</html>

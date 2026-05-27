@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+:root {
+    --green: #1a9e3f;
+    --greenDark: #137a30;
+    --greenLight: #e8f8ed;
+    --greenMid: #d0f0da;
+    --blue: #2563eb;
+    --blueDark: #1d4ed8;
+    --orange: #f97316;
+    --purple: #7c3aed;
+    --teal: #0d9488;
+    --red: #ef4444;
+    --textDark: #1a2e1c;
+    --textMid: #4b5e4d;
+    --textLight: #8a9e8c;
+    --white: #ffffff;
+    --bgPage: #f2faf4;
+    --cardShadow: 0 2px 12px rgba(26, 158, 63, 0.09);
+    --radius: 16px;
+    --radiusSm: 10px;
+    --navH: 64px;
+    --font: 'Nunito', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bgPage);
+    color: var(--textDark);
+    padding-bottom: calc(var(--navH) + 16px);
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    padding: 20px 20px 28px;
+    position: relative;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.headerText {
+    color: var(--white);
+}
+
+.headerText h1 {
+    font-size: 1.45rem;
+    font-weight: 900;
+}
+
+.headerText p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 3px;
+}
+
+.headerSearch {
+    position: relative;
+    margin-top: 16px;
+}
+
+.headerSearchInput {
+    width: 100%;
+    padding: 12px 12px 12px 42px;
+    border: none;
+    border-radius: var(--radiusSm);
+    font-family: var(--font);
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    outline: none;
+    transition: background 0.2s;
+}
+
+.headerSearchInput::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.headerSearchInput:focus {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.headerSearchIcon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+.filterStrip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 16px;
+    scrollbar-width: none;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--greenMid);
+}
+
+.filterStrip::-webkit-scrollbar {
+    display: none;
+}
+
+.filterChip {
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--greenMid);
+    background: var(--white);
+    font-family: var(--font);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--textMid);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+}
+
+.filterChip.active {
+    background: var(--green);
+    color: var(--white);
+    border-color: var(--green);
+}
+
+.mapWrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.mapCanvas {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(208, 240, 218, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(208, 240, 218, 0.5) 1px, transparent 1px), linear-gradient(135deg, #e8f5f0 0%, #dff0ea 50%, #e8f8ed 100%);
+    background-size: 36px 36px, 36px 36px, 100% 100%;
+    position: relative;
+}
+
+.mapCanvas::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    transform: rotate(-4deg);
+}
+
+.mapCanvas::after {
+    content: '';
+    position: absolute;
+    left: 55%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.mapPin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.mapPin:hover {
+    transform: scale(1.15);
+}
+
+.pinDot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pinDot span {
+    transform: rotate(45deg);
+    font-size: 0.7rem;
+}
+
+.pinLabel {
+    font-size: 0.6rem;
+    font-weight: 800;
+    background: var(--white);
+    padding: 2px 5px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    margin-top: 3px;
+    color: var(--textDark);
+}
+
+.pinYou .pinDot {
+    background: var(--red);
+    width: 34px;
+    height: 34px;
+}
+
+.pinStore .pinDot {
+    background: var(--green);
+}
+
+.locationBar {
+    background: var(--green);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.locationBarLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.locationBarIcon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.locationBarLabel {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.locationBarCity {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--white);
+}
+
+.locationChangeBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--white);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.locationChangeBtn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.storeListWrap {
+    padding: 16px 16px 0;
+}
+
+.storeListTitle {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.storeCount {
+    background: var(--green);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.storeCard {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--cardShadow);
+    border: 1.5px solid var(--greenMid);
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.35s, transform 0.35s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.storeCard.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.storeCard:hover {
+    box-shadow: 0 6px 20px rgba(26, 158, 63, 0.14);
+    border-color: var(--green);
+}
+
+.storeCardTop {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.storeIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.storeInfo {
+    flex: 1;
+}
+
+.storeName {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.storeType {
+    font-size: 0.78rem;
+    color: var(--textMid);
+    margin: 2px 0 5px;
+}
+
+.storeAddress {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: var(--textLight);
+}
+
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.statusOpen {
+    background: var(--greenLight);
+    color: var(--green);
+}
+
+.statusClosed {
+    background: #fee2e2;
+    color: var(--red);
+}
+
+.storeCardBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--greenMid);
+}
+
+.storeDistance {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.storeDistanceSub {
+    font-size: 0.7rem;
+    color: var(--textLight);
+    font-weight: 400;
+}
+
+.storeActions {
+    display: flex;
+    gap: 8px;
+}
+
+.callBtn {
+    background: var(--greenLight);
+    color: var(--green);
+    border: 1.5px solid var(--greenMid);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.callBtn:hover {
+    background: var(--greenMid);
+}
+
+.directionsBtn {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.directionsBtn:hover {
+    background: var(--blueDark);
+}
+
+.bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--navH);
+    background: var(--white);
+    border-top: 1.5px solid var(--greenMid);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+}
+
+.navItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font);
+    color: var(--textLight);
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: color 0.15s;
+    text-decoration: none;
+    padding: 8px 0;
+}
+
+.navItem.active {
+    color: var(--green);
+}
+
+.navIcon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.toast {
+    position: fixed;
+    bottom: calc(var(--navH) + 16px);
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--textDark);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <title>Agritech - Stores</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="headerTop">
+            <div class="headerText">
+                <h1>🏪 Nearby Stores</h1>
+                <p>Find agri supplies near you</p>
+            </div>
+        </div>
+
+        <div class="headerSearch">
+            <span class="headerSearchIcon">🔍</span>
+            <input type="search" class="headerSearchInput" placeholder="Search stores or supplies..." aria-label="Search stores" oninput="filterStores(this.value)" />
+        </div>
+    </header>
+
+    <div class="filterStrip" role="list" aria-label="Filter by category">
+        <button class="filterChip active" onclick="setFilter(this, 'all')" role="listitem">🌿 All</button>
+        <button class="filterChip" onclick="setFilter(this, 'fertilizer')" role="listitem">🧪 Fertilizer</button>
+        <button class="filterChip" onclick="setFilter(this, 'seeds')" role="listitem">🌱 Seeds</button>
+        <button class="filterChip" onclick="setFilter(this, 'equipment')" role="listitem">🔧 Equipment</button>
+        <button class="filterChip" onclick="setFilter(this, 'organic')" role="listitem">🍃 Organic</button>
+        <button class="filterChip" onclick="setFilter(this, 'general')" role="listitem">🏪 General</button>
+    </div>
+
+
+    <div class="mapWrap" aria-label="Map of nearby stores">
+        <div class="mapCanvas">
+
+            <div class="mapPin pinYou" style="left: 52%; top: 38%;" title="Your location">
+                <div class="pinDot"><span>📍</span></div>
+                <div class="pinLabel">You</div>
+            </div>
+
+            <div class="mapPin pinStore" style="left: 28%; top: 22%;" onclick="highlightStore('davao-agri')">
+                <div class="pinDot"><span>🏪</span></div>
+                <div class="pinLabel">Davao Agri</div>
+            </div>
+
+            <div class="mapPin pinStore" style="left: 40%; top: 28%;" onclick="highlightStore('southern-seeds')">
+                <div class="pinDot"><span>🌱</span></div>
+                <div class="pinLabel">Southern Seeds</div>
+            </div>
+
+            <div class="mapPin pinStore" style="left: 60%; top: 52%;" onclick="highlightStore('farm-equipment')">
+                <div class="pinDot"><span>🔧</span></div>
+                <div class="pinLabel">Farm Equip</div>
+            </div>
+
+            <div class="mapPin pinStore" style="left: 72%; top: 35%;" onclick="highlightStore('mindanao-depot')">
+                <div class="pinDot"><span>🏬</span></div>
+                <div class="pinLabel">Mindanao Depot</div>
+            </div>
+
+            <div class="mapPin pinStore" style="left: 18%; top: 55%;" onclick="highlightStore('organic-supply')">
+                <div class="pinDot"><span>🍃</span></div>
+                <div class="pinLabel">Organic Supply</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="locationBar">
+        <div class="locationBarLeft">
+            <div class="locationBarIcon">📍</div>
+            <div>
+                <p class="locationBarLabel">Your Location</p>
+                <p class="locationBarCity">Davao City, Mindanao</p>
+            </div>
+        </div>
+        <button class="locationChangeBtn" onclick="showToast('📍 Location updated!')">Change</button>
+    </div>
+
+    <div class="storeListWrap">
+        <p class="storeListTitle">
+            Nearby Agri Stores
+
+            <span class="storeCount" id="storeCount">5 stores</span>
+        </p>
+
+        <div class="storeCard" data-id="davao-agri" data-category="fertilizer" id="card-davao-agri">
+            <div class="storeCardTop">
+                <div class="storeIcon" style="background:#dbeafe;">📦</div>
+                <div class="storeInfo">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <p class="storeName">Davao Agri Supply</p>
+                        <span class="statusBadge statusOpen">● Open</span>
+                    </div>
+                    <p class="storeType">Fertilizer Shop</p>
+                    <p class="storeAddress">📍 J.P. Laurel Ave, Davao City</p>
+                </div>
+            </div>
+            <div class="storeCardBottom">
+                <div>
+                    <p class="storeDistance">1.2 km away</p>
+                    <p class="storeDistanceSub">~15 min walk</p>
+                </div>
+                <div class="storeActions">
+                    <button class="callBtn" onclick="showToast('📞 Calling Davao Agri Supply...')">📞 Call</button>
+                    <button class="directionsBtn" onclick="showToast('🗺️ Opening directions...')">🧭 Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="storeCard" data-id="southern-seeds" data-category="seeds" id="card-southern-seeds">
+            <div class="storeCardTop">
+                <div class="storeIcon" style="background:#dcfce7;">🌱</div>
+                <div class="storeInfo">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <p class="storeName">Southern Seeds</p>
+                        <span class="statusBadge statusOpen">● Open</span>
+                    </div>
+                    <p class="storeType">Seed Supplier</p>
+                    <p class="storeAddress">📍 Roxas Ave, Davao City</p>
+                </div>
+            </div>
+            <div class="storeCardBottom">
+                <div>
+                    <p class="storeDistance">2.5 km away</p>
+                    <p class="storeDistanceSub">~30 min walk</p>
+                </div>
+                <div class="storeActions">
+                    <button class="callBtn" onclick="showToast('📞 Calling Southern Seeds...')">📞 Call</button>
+                    <button class="directionsBtn" onclick="showToast('🗺️ Opening directions...')">🧭 Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="storeCard" data-id="farm-equipment" data-category="equipment" id="card-farm-equipment">
+            <div class="storeCardTop">
+                <div class="storeIcon" style="background:#ffedd5;">🔧</div>
+                <div class="storeInfo">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <p class="storeName">Farm Equipment Hub</p>
+                        <span class="statusBadge statusClosed">● Closed</span>
+                    </div>
+                    <p class="storeType">Equipment Store</p>
+                    <p class="storeAddress">📍 Quimpo Blvd, Davao City</p>
+                </div>
+            </div>
+            <div class="storeCardBottom">
+                <div>
+                    <p class="storeDistance">3.8 km away</p>
+                    <p class="storeDistanceSub">~8 min by vehicle</p>
+                </div>
+                <div class="storeActions">
+                    <button class="callBtn" onclick="showToast('📞 Calling Farm Equipment Hub...')">📞 Call</button>
+                    <button class="directionsBtn" onclick="showToast('🗺️ Opening directions...')">🧭 Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="storeCard" data-id="mindanao-depot" data-category="general" id="card-mindanao-depot">
+            <div class="storeCardTop">
+                <div class="storeIcon" style="background:#ede9fe;">🏬</div>
+                <div class="storeInfo">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <p class="storeName">Mindanao Farm Depot</p>
+                        <span class="statusBadge statusOpen">● Open</span>
+                    </div>
+                    <p class="storeType">Agri Store</p>
+                    <p class="storeAddress">📍 Uyanguren St, Davao City</p>
+                </div>
+            </div>
+            <div class="storeCardBottom">
+                <div>
+                    <p class="storeDistance">4.2 km away</p>
+                    <p class="storeDistanceSub">~10 min by vehicle</p>
+                </div>
+                <div class="storeActions">
+                    <button class="callBtn" onclick="showToast('📞 Calling Mindanao Farm Depot...')">📞 Call</button>
+                    <button class="directionsBtn" onclick="showToast('🗺️ Opening directions...')">🧭 Directions</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="storeCard" data-id="organic-supply" data-category="organic" id="card-organic-supply">
+            <div class="storeCardTop">
+                <div class="storeIcon" style="background:#dcfce7;">🍃</div>
+                <div class="storeInfo">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <p class="storeName">Organic Farm Supply</p>
+                        <span class="statusBadge statusOpen">● Open</span>
+                    </div>
+                    <p class="storeType">Organic Products</p>
+                    <p class="storeAddress">📍 McArthur Hwy, Davao City</p>
+                </div>
+            </div>
+            <div class="storeCardBottom">
+                <div>
+                    <p class="storeDistance">5.1 km away</p>
+                    <p class="storeDistanceSub">~12 min by vehicle</p>
+                </div>
+                <div class="storeActions">
+                    <button class="callBtn" onclick="showToast('📞 Calling Organic Farm Supply...')">📞 Call</button>
+                    <button class="directionsBtn" onclick="showToast('🗺️ Opening directions...')">🧭 Directions</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="bottomNav" aria-label="Main navigation">
+        <a href="index.html" class="navItem">
+            <span class="navIcon">🏠</span> Home
+        </a>
+        <a href="marketplace.html" class="navItem">
+            <span class="navIcon">🛒</span> Market
+        </a>
+
+        <a href="storesPage.html" class="navItem active" aria-current="page">
+            <span class="navIcon">🗺️</span> Stores
+        </a>
+        <a href="crops.html" class="navItem">
+            <span class="navIcon">🌱</span> Crops
+        </a>
+        <a href="farmer-messages.html" class="navItem">
+            <span class="navIcon">💬</span> Chat
+        </a>
+
+        <a href="weatherPage.html" class="navItem" aria-current="page">
+            <div class="navIcon">&#x26C5;</div>
+            <div class="nav-label">Weather</div>
+        </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const allCards = document.querySelectorAll('.storeCard');
+
+        allCards.forEach((card, i) => {
+
+            setTimeout(() => {
+                card.classList.add('visible');
+            }, i * 100);
+        });
+
+        function setFilter(chipEl, category) {
+
+            document.querySelectorAll('.filterChip').forEach(c => c.classList.remove('active'));
+
+            chipEl.classList.add('active');
+
+            let visible = 0;
+
+            allCards.forEach((card, i) => {
+
+                const match = category === 'all' || card.dataset.category === category;
+
+                if (match) {
+
+                    card.style.display = 'block';
+                    card.classList.remove('visible');
+                    setTimeout(() => card.classList.add('visible'), i * 80);
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('storeCount').textContent =
+                visible + (visible === 1 ? ' store' : ' stores');
+        }
+
+        function filterStores(query) {
+            const q = query.toLowerCase();
+            let visible = 0;
+
+            allCards.forEach(card => {
+
+                const text = card.textContent.toLowerCase();
+                const match = text.includes(q);
+
+                card.style.display = match ? 'block' : 'none';
+
+                if (match) {
+                    card.classList.remove('visible');
+                    setTimeout(() => card.classList.add('visible'), 50);
+                    visible++;
+                }
+            });
+
+            document.getElementById('storeCount').textContent =
+                visible + (visible === 1 ? ' store' : ' stores');
+        }
+
+        function highlightStore(id) {
+            const card = document.getElementById('card-' + id);
+            if (!card) return;
+
+            card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            card.style.borderColor = 'var(--green)';
+            card.style.boxShadow = '0 0 0 3px rgba(26,158,63,0.25)';
+
+            setTimeout(() => {
+                card.style.borderColor = '';
+                card.style.boxShadow = '';
+            }, 1800);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+
+</html>

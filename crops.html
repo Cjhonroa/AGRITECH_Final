@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+    :root {
+       --green: #1a9e3f;
+       --greenDark: #137a30;
+       --greenLight: #e8f8ed;
+       --greenMid: #d0f0da;
+       --orange: #f97316;
+       --orangeLight: #fff4ec;
+       --yellow: #fbbf24;
+       --red: #ef4444;
+       --redLight: #fee2e2;
+       --blue: #2563eb;
+       --blueLight: #eff6ff;
+       --textDark: #1a2e1c;
+       --textMid: #4b5e4d;
+       --textLight: #8a9e8c;
+       --white: #ffffff;
+       --bgPage: #f2faf4;
+       --cardShadow: 0 2px 12px rgba(26, 158, 63, 0.09);
+       --radius: 16px;
+       --radiusSm: 10px;
+       --navH: 64px;
+       --font: 'Nunito', sans-serif;
+   }
+   
+   *,
+   *::before,
+   *::after {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+   }
+   
+   body {
+       font-family: var(--font);
+       background: var(--bgPage);
+       color: var(--textDark);
+       padding-bottom: calc(var(--navH) + 16px);
+       min-height: 100vh;
+   }
+   
+   .header {
+       background: linear-gradient(135deg, var(--green) 0%, var(--greenDark) 100%);
+       padding: 20px 20px 24px;
+       display: flex;
+       justify-content: space-between;
+       align-items: flex-start;
+   }
+   
+   .headerText {
+       color: var(--white);
+   }
+   
+   .headerText h1 {
+       font-size: 1.45rem;
+       font-weight: 900;
+   }
+   
+   .headerText p {
+       font-size: 0.85rem;
+       opacity: 0.85;
+       margin-top: 3px;
+   }
+   
+   .addCropBtn {
+       background: rgba(255, 255, 255, 0.22);
+       border: none;
+       border-radius: 50%;
+       width: 40px;
+       height: 40px;
+       color: var(--white);
+       font-size: 1.4rem;
+       cursor: pointer;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       transition: background 0.2s;
+       flex-shrink: 0;
+   }
+   
+   .addCropBtn:hover {
+       background: rgba(255, 255, 255, 0.35);
+   }
+   
+   .summaryStrip {
+       display: flex;
+       background: var(--white);
+       border-bottom: 1.5px solid var(--greenMid);
+       box-shadow: var(--cardShadow);
+   }
+   
+   .summaryItem {
+       flex: 1;
+       padding: 12px 8px;
+       text-align: center;
+       border-right: 1px solid var(--greenMid);
+   }
+   
+   .summaryItem:last-child {
+       border-right: none;
+   }
+   
+   .summaryValue {
+       font-size: 1.4rem;
+       font-weight: 900;
+       color: var(--green);
+       line-height: 1;
+   }
+   
+   .summaryLabel {
+       font-size: 0.68rem;
+       color: var(--textLight);
+       font-weight: 700;
+       margin-top: 3px;
+   }
+   
+   .addPanel {
+       display: none;
+       background: var(--white);
+       margin: 16px 16px 0;
+       border-radius: var(--radius);
+       padding: 20px;
+       box-shadow: var(--cardShadow);
+       border: 1.5px solid var(--greenMid);
+       animation: slideDown 0.25s ease;
+   }
+   
+   @keyframes slideDown {
+       from {
+           opacity: 0;
+           transform: translateY(-12px);
+       }
+       to {
+           opacity: 1;
+           transform: translateY(0);
+       }
+   }
+   
+   .addPanel h3 {
+       font-size: 1rem;
+       font-weight: 900;
+       margin-bottom: 14px;
+   }
+   
+   .addInput {
+       width: 100%;
+       padding: 13px 14px;
+       border: 1.5px solid var(--greenMid);
+       border-radius: var(--radiusSm);
+       font-family: var(--font);
+       font-size: 0.9rem;
+       color: var(--textDark);
+       background: var(--bgPage);
+       outline: none;
+       margin-bottom: 10px;
+       transition: border-color 0.2s;
+   }
+   
+   .addInput:focus {
+       border-color: var(--green);
+   }
+   
+   .addRow {
+       display: grid;
+       grid-template-columns: 1fr 1fr;
+       gap: 10px;
+   }
+   
+   .emojiPicker {
+       display: flex;
+       gap: 8px;
+       flex-wrap: wrap;
+       margin-bottom: 12px;
+   }
+   
+   .emojiOption {
+       width: 44px;
+       height: 44px;
+       border: 2px solid var(--greenMid);
+       border-radius: 10px;
+       background: var(--bgPage);
+       font-size: 1.3rem;
+       cursor: pointer;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       transition: border-color 0.15s, background 0.15s;
+   }
+   
+   .emojiOption.selected {
+       border-color: var(--green);
+       background: var(--greenLight);
+   }
+   
+   .addPanelLabel {
+       font-size: 0.78rem;
+       font-weight: 700;
+       color: var(--textMid);
+       margin-bottom: 8px;
+   }
+   
+   .addSubmitBtn {
+       width: 100%;
+       padding: 13px;
+       background: var(--green);
+       color: var(--white);
+       border: none;
+       border-radius: var(--radiusSm);
+       font-family: var(--font);
+       font-size: 0.95rem;
+       font-weight: 800;
+       cursor: pointer;
+       transition: background 0.2s;
+       margin-top: 4px;
+   }
+   
+   .addSubmitBtn:hover {
+       background: var(--greenDark);
+   }
+   
+   .sectionLabel {
+       font-size: 1.05rem;
+       font-weight: 800;
+       padding: 16px 16px 8px;
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+   }
+   
+   .cropList {
+       padding: 0 16px;
+       display: flex;
+       flex-direction: column;
+       gap: 14px;
+   }
+   
+   .cropCard {
+       background: var(--white);
+       border-radius: var(--radius);
+       padding: 18px;
+       box-shadow: var(--cardShadow);
+       border: 1.5px solid var(--greenMid);
+       opacity: 0;
+       transform: translateY(16px);
+       transition: opacity 0.35s, transform 0.35s, border-color 0.2s;
+   }
+   
+   .cropCard.visible {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   
+   .cropHeader {
+       display: flex;
+       align-items: center;
+       gap: 12px;
+       margin-bottom: 14px;
+   }
+   
+   .cropEmoji {
+       width: 54px;
+       height: 54px;
+       background: var(--greenLight);
+       border-radius: 14px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 1.8rem;
+       flex-shrink: 0;
+   }
+   
+   .cropHeaderInfo {
+       flex: 1;
+   }
+   
+   .cropName {
+       font-size: 1rem;
+       font-weight: 900;
+   }
+   
+   .cropPlanted {
+       font-size: 0.75rem;
+       color: var(--textLight);
+       margin-top: 2px;
+   }
+   
+   .cropDeleteBtn {
+       background: var(--redLight);
+       color: var(--red);
+       border: none;
+       border-radius: 8px;
+       width: 34px;
+       height: 34px;
+       font-size: 1rem;
+       cursor: pointer;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       transition: background 0.2s;
+       flex-shrink: 0;
+   }
+   
+   .cropDeleteBtn:hover {
+       background: #fecaca;
+   }
+   
+   .progressRow {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       margin-bottom: 6px;
+   }
+   
+   .progressLabel {
+       font-size: 0.75rem;
+       color: var(--textLight);
+       font-weight: 700;
+   }
+   
+   .progressPct {
+       font-size: 0.85rem;
+       font-weight: 900;
+       color: var(--green);
+   }
+   
+   .progressTrack {
+       width: 100%;
+       height: 10px;
+       background: var(--greenMid);
+       border-radius: 99px;
+       overflow: hidden;
+       margin-bottom: 14px;
+   }
+   
+   .progressFill {
+       height: 100%;
+       background: linear-gradient(90deg, var(--green), #34d399);
+       border-radius: 99px;
+       width: 0%;
+       transition: width 1s ease;
+   }
+   
+   .infoTiles {
+       display: grid;
+       grid-template-columns: 1fr 1fr;
+       gap: 10px;
+       margin-bottom: 12px;
+   }
+   
+   .infoTile {
+       border-radius: var(--radiusSm);
+       padding: 10px 12px;
+   }
+   
+   .tileBlue {
+       background: var(--blueLight);
+   }
+   
+   .tileGreen {
+       background: var(--greenLight);
+   }
+   
+   .tileOrange {
+       background: var(--orangeLight);
+   }
+   
+   .tileRed {
+       background: var(--redLight);
+   }
+   
+   .tileLabelRow {
+       display: flex;
+       align-items: center;
+       gap: 5px;
+       font-size: 0.72rem;
+       font-weight: 700;
+       color: var(--textMid);
+       margin-bottom: 4px;
+   }
+   
+   .tileValue {
+       font-size: 0.9rem;
+       font-weight: 800;
+       color: var(--textDark);
+   }
+   
+   .statusBadge {
+       display: inline-flex;
+       align-items: center;
+       gap: 6px;
+       padding: 8px 14px;
+       border-radius: var(--radiusSm);
+       font-size: 0.82rem;
+       font-weight: 800;
+       width: 100%;
+   }
+   
+   .statusExcellent {
+       background: var(--greenLight);
+       color: var(--green);
+   }
+   
+   .statusGood {
+       background: var(--blueLight);
+       color: var(--blue);
+   }
+   
+   .statusFair {
+       background: var(--orangeLight);
+       color: var(--orange);
+   }
+   
+   .statusPoor {
+       background: var(--redLight);
+       color: var(--red);
+   }
+   
+   .tasksBanner {
+       margin: 14px 16px 0;
+       background: linear-gradient(135deg, var(--orange), #ea580c);
+       border-radius: var(--radius);
+       padding: 18px;
+       position: relative;
+       overflow: hidden;
+   }
+   
+   .tasksBanner::after {
+       content: '';
+       position: absolute;
+       right: -20px;
+       top: -20px;
+       width: 100px;
+       height: 100px;
+       background: rgba(255, 255, 255, 0.1);
+       border-radius: 50%;
+   }
+   
+   .tasksBannerTitle {
+       display: flex;
+       align-items: center;
+       gap: 8px;
+       color: var(--white);
+       font-size: 1rem;
+       font-weight: 900;
+       margin-bottom: 12px;
+   }
+   
+   .taskItem {
+       background: rgba(255, 255, 255, 0.2);
+       border-radius: 10px;
+       padding: 11px 14px;
+       color: var(--white);
+       font-size: 0.85rem;
+       font-weight: 700;
+       margin-bottom: 8px;
+       display: flex;
+       align-items: center;
+       gap: 8px;
+       cursor: pointer;
+       transition: background 0.2s;
+   }
+   
+   .taskItem:last-child {
+       margin-bottom: 0;
+   }
+   
+   .taskItem:hover {
+       background: rgba(255, 255, 255, 0.3);
+   }
+   
+   .taskItem.done {
+       opacity: 0.55;
+       text-decoration: line-through;
+   }
+   
+   .bottomNav {
+       position: fixed;
+       bottom: 0;
+       left: 0;
+       right: 0;
+       height: var(--navH);
+       background: var(--white);
+       border-top: 1.5px solid var(--greenMid);
+       display: flex;
+       z-index: 100;
+       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+   }
+   
+   .navItem {
+       flex: 1;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
+       gap: 3px;
+       cursor: pointer;
+       border: none;
+       background: none;
+       font-family: var(--font);
+       color: var(--textLight);
+       font-size: 0.65rem;
+       font-weight: 700;
+       transition: color 0.15s;
+       text-decoration: none;
+       padding: 8px 0;
+   }
+   
+   .navItem.active {
+       color: var(--green);
+   }
+   
+   .navIcon {
+       font-size: 1.3rem;
+       line-height: 1;
+   }
+   /* ── TOAST ───────────────────────────────────────────── */
+   
+   .toast {
+       position: fixed;
+       bottom: calc(var(--navH) + 16px);
+       left: 50%;
+       transform: translateX(-50%) translateY(20px);
+       background: var(--textDark);
+       color: var(--white);
+       padding: 12px 22px;
+       border-radius: 30px;
+       font-size: 0.85rem;
+       font-weight: 700;
+       white-space: nowrap;
+       opacity: 0;
+       transition: opacity 0.25s, transform 0.25s;
+       pointer-events: none;
+       z-index: 200;
+   }
+   
+   .toast.show {
+       opacity: 1;
+       transform: translateX(-50%) translateY(0);
+   }
+</style>
+    <title>Agritech - My Crops</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="headerText">
+            <h1>🌾 My Crops</h1>
+            <p>Track your harvest progress</p>
+        </div>
+
+        <button class="addCropBtn" onclick="toggleAddPanel()" aria-label="Add new crop" title="Add new crop">
+            +
+        </button>
+    </header>
+
+    <div class="summaryStrip" aria-label="Crop summary">
+        <div class="summaryItem">
+            <p class="summaryValue" id="totalCrops">3</p>
+            <p class="summaryLabel">Total Crops</p>
+        </div>
+        <div class="summaryItem">
+            <p class="summaryValue" style="color:var(--orange);">2</p>
+            <p class="summaryLabel">Need Attention</p>
+        </div>
+        <div class="summaryItem">
+            <p class="summaryValue" style="color:var(--blue);">1</p>
+            <p class="summaryLabel">Ready Soon</p>
+        </div>
+    </div>
+
+    <div class="addPanel" id="addPanel">
+        <h3>➕ Add New Crop</h3>
+
+        <p class="addPanelLabel">Choose Crop Icon</p>
+        <div class="emojiPicker" id="emojiPicker">
+            <button class="emojiOption selected" onclick="selectEmoji(this, '🍅')">🍅</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🌽')">🌽</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🌾')">🌾</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🥬')">🥬</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🧅')">🧅</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🥕')">🥕</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🫘')">🫘</button>
+            <button class="emojiOption" onclick="selectEmoji(this, '🍆')">🍆</button>
+        </div>
+
+        <p class="addPanelLabel">Crop Name</p>
+        <input type="text" class="addInput" id="cropNameInput" placeholder="e.g. Tomatoes" aria-label="Crop name" />
+
+        <div class="addRow">
+            <div>
+                <p class="addPanelLabel">Date Planted</p>
+
+                <input type="date" class="addInput" id="datePlanted" aria-label="Date planted" />
+            </div>
+            <div>
+                <p class="addPanelLabel">Days to Harvest</p>
+                <input type="number" class="addInput" id="daysToHarvest" placeholder="e.g. 75" min="1" aria-label="Days to harvest" />
+            </div>
+        </div>
+
+        <button class="addSubmitBtn" onclick="addCrop()">🌱 Add Crop</button>
+    </div>
+
+    <p class="sectionLabel">My Crops</p>
+
+    <div class="cropList" id="cropList">
+
+        <div class="cropCard" data-id="tomatoes">
+            <div class="cropHeader">
+                <div class="cropEmoji">🍅</div>
+                <div class="cropHeaderInfo">
+                    <p class="cropName">Tomatoes</p>
+                    <p class="cropPlanted">🗓 Planted: March 15, 2026</p>
+                </div>
+                <button class="cropDeleteBtn" onclick="deleteCrop(this)" aria-label="Delete Tomatoes">🗑</button>
+            </div>
+
+            <div class="progressRow">
+                <span class="progressLabel">Growth Progress</span>
+                <span class="progressPct">65%</span>
+            </div>
+            <div class="progressTrack">
+                <div class="progressFill" data-target="65"></div>
+            </div>
+
+            <div class="infoTiles">
+                <div class="infoTile tileBlue">
+                    <div class="tileLabelRow">📅 Harvest In</div>
+                    <p class="tileValue">25 days</p>
+                </div>
+                <div class="infoTile tileOrange">
+                    <div class="tileLabelRow">💧 Water</div>
+                    <p class="tileValue">Needs water today</p>
+                </div>
+            </div>
+
+            <div class="statusBadge statusExcellent">📈 Excellent condition</div>
+        </div>
+
+        <div class="cropCard" data-id="corn">
+            <div class="cropHeader">
+                <div class="cropEmoji">🌽</div>
+                <div class="cropHeaderInfo">
+                    <p class="cropName">Corn</p>
+                    <p class="cropPlanted">🗓 Planted: March 20, 2026</p>
+                </div>
+                <button class="cropDeleteBtn" onclick="deleteCrop(this)" aria-label="Delete Corn">🗑</button>
+            </div>
+
+            <div class="progressRow">
+                <span class="progressLabel">Growth Progress</span>
+                <span class="progressPct">45%</span>
+            </div>
+            <div class="progressTrack">
+                <div class="progressFill" data-target="45"></div>
+            </div>
+
+            <div class="infoTiles">
+                <div class="infoTile tileBlue">
+                    <div class="tileLabelRow">📅 Harvest In</div>
+                    <p class="tileValue">45 days</p>
+                </div>
+                <div class="infoTile tileGreen">
+                    <div class="tileLabelRow">💧 Water</div>
+                    <p class="tileValue">Watered yesterday</p>
+                </div>
+            </div>
+
+            <div class="statusBadge statusGood">📊 Good condition</div>
+        </div>
+
+        <div class="cropCard" data-id="rice">
+            <div class="cropHeader">
+                <div class="cropEmoji">🌾</div>
+                <div class="cropHeaderInfo">
+                    <p class="cropName">Rice</p>
+                    <p class="cropPlanted">🗓 Planted: February 28, 2026</p>
+                </div>
+                <button class="cropDeleteBtn" onclick="deleteCrop(this)" aria-label="Delete Rice">🗑</button>
+            </div>
+
+            <div class="progressRow">
+                <span class="progressLabel">Growth Progress</span>
+                <span class="progressPct">55%</span>
+            </div>
+            <div class="progressTrack">
+                <div class="progressFill" data-target="55"></div>
+            </div>
+
+            <div class="infoTiles">
+                <div class="infoTile tileBlue">
+                    <div class="tileLabelRow">📅 Harvest In</div>
+                    <p class="tileValue">60 days</p>
+                </div>
+                <div class="infoTile tileOrange">
+                    <div class="tileLabelRow">💧 Water</div>
+                    <p class="tileValue">Needs water today</p>
+                </div>
+            </div>
+
+            <div class="statusBadge statusFair">⚠️ Fair – Check for pests</div>
+        </div>
+
+    </div>
+
+    <div class="tasksBanner" style="margin-bottom: 16px;">
+        <p class="tasksBannerTitle">📋 Upcoming Tasks</p>
+
+        <div class="taskItem" onclick="toggleTask(this)" role="button" tabindex="0">
+            ☐ Water tomatoes – Today
+        </div>
+        <div class="taskItem" onclick="toggleTask(this)" role="button" tabindex="0">
+            ☐ Check rice for pests – Tomorrow
+        </div>
+        <div class="taskItem" onclick="toggleTask(this)" role="button" tabindex="0">
+            ☐ Apply fertilizer to corn – May 22
+        </div>
+    </div>
+
+    <nav class="bottomNav" aria-label="Main navigation">
+        <a href="index.html" class="navItem">
+            <span class="navIcon">🏠</span> Home
+        </a>
+        <a href="marketplace.html" class="navItem">
+            <span class="navIcon">🛒</span> Market
+        </a>
+        <a href="storesPage.html" class="navItem">
+            <span class="navIcon">🗺️</span> Stores
+        </a>
+        <a href="crops.html" class="navItem active" aria-current="page">
+            <span class="navIcon">🌱</span> Crops
+        </a>
+        <a href="farmer-messages.html" class="navItem">
+            <span class="navIcon">💬</span> Chat
+        </a>
+
+        <a href="weatherPage.html" class="navItem" aria-current="page">
+            <div class="navIcon">&#x26C5;</div>
+            <div class="nav-label">Weather</div>
+        </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        window.addEventListener('load', () => {
+
+            document.querySelectorAll('.cropCard').forEach((card, i) => {
+                setTimeout(() => card.classList.add('visible'), i * 120);
+            });
+
+            setTimeout(() => {
+                document.querySelectorAll('.progressFill').forEach(bar => {
+
+                    bar.style.width = bar.dataset.target + '%';
+                });
+            }, 300);
+        });
+
+        let addPanelOpen = false;
+        let selectedEmoji = '🍅';
+
+        function toggleAddPanel() {
+            addPanelOpen = !addPanelOpen; // flip true/false
+            const panel = document.getElementById('addPanel');
+
+            panel.style.display = addPanelOpen ? 'block' : 'none';
+            if (addPanelOpen) panel.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
+        }
+
+        function selectEmoji(btn, emoji) {
+
+            document.querySelectorAll('.emojiOption').forEach(b => b.classList.remove('selected'));
+
+            btn.classList.add('selected');
+            selectedEmoji = emoji;
+        }
+
+        function addCrop() {
+
+            const name = document.getElementById('cropNameInput').value.trim();
+            const date = document.getElementById('datePlanted').value;
+            const days = document.getElementById('daysToHarvest').value;
+
+            if (!name || !date || !days) {
+                showToast('⚠️ Please fill in all fields!');
+                return;
+            }
+
+            const displayDate = new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const newCard = `
+        <div class="cropCard visible" data-id="${name.toLowerCase()}">
+          <div class="cropHeader">
+            <div class="cropEmoji">${selectedEmoji}</div>
+            <div class="cropHeaderInfo">
+              <p class="cropName">${name}</p>
+              <p class="cropPlanted">🗓 Planted: ${displayDate}</p>
+            </div>
+            <button class="cropDeleteBtn" onclick="deleteCrop(this)" aria-label="Delete ${name}">🗑</button>
+          </div>
+ 
+          <div class="progressRow">
+            <span class="progressLabel">Growth Progress</span>
+            <span class="progressPct">0%</span>
+          </div>
+          <div class="progressTrack">
+            <div class="progressFill" style="width:0%"></div>
+          </div>
+ 
+          <div class="infoTiles">
+            <div class="infoTile tileBlue">
+              <div class="tileLabelRow">📅 Harvest In</div>
+              <p class="tileValue">${days} days</p>
+            </div>
+            <div class="infoTile tileGreen">
+              <div class="tileLabelRow">💧 Water</div>
+              <p class="tileValue">Just planted</p>
+            </div>
+          </div>
+ 
+          <div class="statusBadge statusGood">🌱 Newly planted</div>
+        </div>`;
+
+            document.getElementById('cropList').insertAdjacentHTML('afterbegin', newCard);
+
+            const total = document.querySelectorAll('.cropCard').length;
+            document.getElementById('totalCrops').textContent = total;
+
+            document.getElementById('cropNameInput').value = '';
+            document.getElementById('datePlanted').value = '';
+            document.getElementById('daysToHarvest').value = '';
+            toggleAddPanel();
+
+            showToast('✅ ' + name + ' added to your crops!');
+        }
+
+        function deleteCrop(btn) {
+            const card = btn.closest('.cropCard');
+            const name = card.querySelector('.cropName').textContent;
+
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(-10px)';
+            card.style.transition = 'opacity 0.25s, transform 0.25s';
+
+            setTimeout(() => {
+                card.remove();
+                const total = document.querySelectorAll('.cropCard').length;
+                document.getElementById('totalCrops').textContent = total;
+                showToast('🗑 ' + name + ' removed from your crops');
+            }, 260);
+        }
+
+        function toggleTask(taskEl) {
+            taskEl.classList.toggle('done');
+            const isDone = taskEl.classList.contains('done');
+            showToast(isDone ? '✅ Task marked done!' : '↩️ Task unmarked');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+</body>
+
+</html>

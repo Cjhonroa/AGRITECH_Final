@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agritech – Farmer Messages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --green-deep: #1a5c2e;
+    --green-mid: #2d8048;
+    --green-light: #4caf71;
+    --green-pale: #e8f5ee;
+    --amber: #f5a623;
+    --amber-light: #fff3dc;
+    --sky: #1e6fff;
+    --sky-dark: #1458d6;
+    --sky-pale: #e8f0ff;
+    --white: #ffffff;
+    --off-white: #f4f8f5;
+    --gray-100: #f0f4f2;
+    --gray-200: #dde8e2;
+    --gray-400: #8aab97;
+    --gray-600: #4a6e5a;
+    --gray-800: #1e3028;
+    --shadow-sm: 0 1px 4px rgba(30, 48, 40, 0.08);
+    --shadow-md: 0 4px 16px rgba(30, 48, 40, 0.12);
+    --shadow-lg: 0 8px 32px rgba(30, 48, 40, 0.18);
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+    --sidebar-w: 240px;
+    --sidebar-collapsed: 68px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off-white);
+    color: var(--gray-800);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ════════════════════════════════
+   SIDEBAR
+════════════════════════════════ */
+
+.sidebar {
+    width: var(--sidebar-w);
+    background: linear-gradient(180deg, var(--green-deep) 0%, #143d20 100%);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.25s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 18px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.brand-name {
+    font-family: 'Nunito', serif;
+    font-size: 20px;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.brand-name span {
+    color: #a8e6be;
+}
+
+.sidebar-section {
+    padding: 14px 10px 4px;
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin: 2px 8px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.18s;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+}
+
+.nav-link .nav-icon {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.nav-link .nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+}
+
+.nav-link .nb {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    background: #ef4444;
+    color: white;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 10px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: background 0.18s;
+    overflow: hidden;
+}
+
+.user-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a0e0bb, #4caf71);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-info {
+    overflow: hidden;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-role {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+}
+
+
+/* Collapse toggle */
+
+.sidebar-toggle {
+    position: absolute;
+    top: 22px;
+    right: -13px;
+    width: 26px;
+    height: 26px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 20;
+    border: 2px solid var(--gray-200);
+    font-size: 12px;
+    color: var(--gray-600);
+    transition: all 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background: var(--green-pale);
+    color: var(--green-deep);
+}
+
+body.collapsed .sidebar {
+    width: var(--sidebar-collapsed);
+}
+
+body.collapsed .brand-name,
+body.collapsed .sidebar-section,
+body.collapsed .nav-label,
+body.collapsed .nb,
+body.collapsed .user-info {
+    display: none;
+}
+
+body.collapsed .sidebar-brand {
+    padding: 22px 14px 18px;
+}
+
+body.collapsed .nav-link {
+    margin: 2px 6px;
+    padding: 11px 10px;
+    justify-content: center;
+}
+
+body.collapsed .sidebar-footer {
+    padding: 12px 6px;
+}
+
+body.collapsed .user-card {
+    justify-content: center;
+    padding: 10px 6px;
+}
+
+body.collapsed .sidebar-toggle {
+    right: -13px;
+}
+
+
+/* ════════════════════════════════
+   MAIN AREA
+════════════════════════════════ */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    min-width: 0;
+}
+
+
+/* ── TOP BAR ── */
+
+.topbar {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, #3a9e5c 100%);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 2px 12px rgba(26, 92, 46, 0.25);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-title {
+    font-family: 'Nunito', serif;
+    font-size: 22px;
+    color: var(--white);
+}
+
+.topbar-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+    margin-top: 1px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tb-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+    font-size: 17px;
+    transition: all 0.18s;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.tb-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+}
+
+.tb-btn:active {
+    transform: scale(0.95);
+}
+
+.tb-btn .dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    border: 2px solid var(--green-deep);
+}
+
+
+/* ── CONTENT AREA (below topbar) ── */
+
+.content-area {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+}
+
+
+/* ── LEFT PANEL: Conversation list ── */
+
+.convo-panel {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--gray-200);
+    background: var(--white);
+    overflow: hidden;
+}
+
+.tabs-row {
+    display: flex;
+    background: var(--green-deep);
+    flex-shrink: 0;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.18s;
+    letter-spacing: 0.3px;
+}
+
+.tab.active {
+    color: var(--white);
+    border-bottom-color: var(--amber);
+}
+
+.tab:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-area {
+    padding: 12px;
+    border-bottom: 1px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--r-lg);
+    padding: 9px 14px;
+    transition: all 0.2s;
+}
+
+.search-box:focus-within {
+    border-color: var(--green-light);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(76, 175, 113, 0.1);
+}
+
+.search-box svg {
+    color: var(--gray-400);
+    flex-shrink: 0;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    color: var(--gray-800);
+    width: 100%;
+}
+
+.search-box input::placeholder {
+    color: var(--gray-400);
+}
+
+.chips-row {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+.chips-row::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1.5px solid var(--gray-200);
+    color: var(--gray-600);
+    background: var(--white);
+    transition: all 0.18s;
+    white-space: nowrap;
+}
+
+.chip.active {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    color: var(--white);
+}
+
+.chip:hover:not(.active) {
+    border-color: var(--green-light);
+    color: var(--green-mid);
+}
+
+.convo-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.convo-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.convo-list::-webkit-scrollbar-thumb {
+    background: var(--gray-200);
+    border-radius: 4px;
+}
+
+.convo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: var(--r-md);
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: 1.5px solid transparent;
+    position: relative;
+}
+
+.convo-item:hover {
+    background: var(--gray-100);
+}
+
+.convo-item.unread {
+    background: #f0faf4;
+}
+
+.convo-item.active {
+    background: var(--green-pale);
+    border-color: var(--green-light);
+}
+
+.convo-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    background: transparent;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+}
+
+.convo-item.unread::before {
+    background: var(--green-light);
+}
+
+.ci-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.ci-face {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, #c8f0d8, #a0e0bb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 1.5px solid rgba(76, 175, 113, 0.2);
+}
+
+.ci-online {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+}
+
+.ci-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ci-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.ci-name {
+    font-weight: 800;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.ci-time {
+    font-size: 10px;
+    color: var(--gray-400);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.ci-row2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.ci-msg {
+    font-size: 12px;
+    color: var(--gray-600);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.ci-msg.bold {
+    color: var(--gray-800);
+    font-weight: 700;
+}
+
+.badge {
+    min-width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    flex-shrink: 0;
+}
+
+.role-tag {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 6px;
+    margin-left: 4px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.rt-farmer {
+    background: var(--amber-light);
+    color: #7a5500;
+}
+
+.rt-buyer {
+    background: var(--sky-pale);
+    color: var(--sky-dark);
+}
+
+.rt-group {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+.rt-bot {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+
+/* ── RIGHT PANEL: Chat ── */
+
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--off-white);
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234caf71' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10S0 14.5 0 20s4.5 10 10 10 10-4.5 10-10zm10 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+
+/* Empty chat state */
+
+.chat-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gray-400);
+    padding: 40px;
+    text-align: center;
+}
+
+.chat-empty .ce-icon {
+    font-size: 64px;
+    opacity: 0.4;
+    margin-bottom: 4px;
+}
+
+.chat-empty h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gray-600);
+}
+
+.chat-empty p {
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+
+/* Chat header */
+
+.chat-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.ch-face {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, #c8f0d8, #a0e0bb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    position: relative;
+    border: 1.5px solid rgba(76, 175, 113, 0.25);
+}
+
+.ch-online {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 11px;
+    height: 11px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+}
+
+.ch-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ch-name {
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.ch-status {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.sd-green {
+    background: #22c55e;
+}
+
+.sd-gray {
+    background: #94a3b8;
+}
+
+.ch-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ch-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gray-600);
+    font-size: 15px;
+    transition: all 0.18s;
+}
+
+.ch-btn:hover {
+    background: var(--green-pale);
+    color: var(--green-deep);
+    border-color: var(--green-light);
+}
+
+
+/* Messages area */
+
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.messages-area::-webkit-scrollbar {
+    width: 4px;
+}
+
+.messages-area::-webkit-scrollbar-thumb {
+    background: var(--gray-200);
+    border-radius: 4px;
+}
+
+.date-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0;
+}
+
+.date-divider span {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    padding: 4px 14px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.date-divider::before,
+.date-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+}
+
+.bubble-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    animation: fadeUp 0.22s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bubble-row.sent {
+    flex-direction: row-reverse;
+}
+
+.b-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #c8f0d8, #a0e0bb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    border: 1px solid rgba(76, 175, 113, 0.2);
+}
+
+.bubble {
+    max-width: 60%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.bubble-in {
+    background: var(--white);
+    color: var(--gray-800);
+    border-radius: 4px 18px 18px 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.bubble-out {
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: var(--white);
+    border-radius: 18px 4px 18px 18px;
+    box-shadow: 0 2px 10px rgba(26, 92, 46, 0.2);
+}
+
+.b-time {
+    font-size: 10px;
+    opacity: 0.55;
+    margin-top: 4px;
+    display: block;
+    font-weight: 600;
+}
+
+.bubble-out .b-time {
+    text-align: right;
+}
+
+.crop-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--r-sm);
+    padding: 8px 10px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bubble-in .crop-card {
+    background: var(--green-pale);
+    border-color: #c0e8ce;
+}
+
+.cc-icon {
+    font-size: 26px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bubble-in .cc-icon {
+    background: white;
+}
+
+.cc-name {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cc-detail {
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.cc-price {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--amber);
+    margin-top: 1px;
+}
+
+.bubble-in .cc-price {
+    color: var(--green-mid);
+}
+
+
+/* Typing indicator */
+
+.typing-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.typing-row.show {
+    opacity: 1;
+}
+
+.typing-dots {
+    background: var(--white);
+    padding: 10px 14px;
+    border-radius: 4px 18px 18px 18px;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.td {
+    width: 7px;
+    height: 7px;
+    background: var(--gray-400);
+    border-radius: 50%;
+    animation: tdBounce 1.2s infinite;
+}
+
+.td:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.td:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes tdBounce {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* Chat input */
+
+.chat-input-area {
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    padding: 12px 20px 16px;
+    flex-shrink: 0;
+}
+
+.quick-templates {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.quick-templates::-webkit-scrollbar {
+    display: none;
+}
+
+.tpl {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    background: var(--green-pale);
+    border: 1px solid #c0e8ce;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-deep);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+}
+
+.tpl:hover {
+    background: var(--green-mid);
+    color: white;
+    border-color: var(--green-mid);
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.input-wrap {
+    flex: 1;
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--r-lg);
+    padding: 10px 16px;
+    transition: all 0.2s;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--green-light);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(76, 175, 113, 0.1);
+}
+
+.input-wrap textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--gray-800);
+    resize: none;
+    min-height: 22px;
+    max-height: 120px;
+    line-height: 1.5;
+}
+
+.input-wrap textarea::placeholder {
+    color: var(--gray-400);
+}
+
+.input-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.tool-btn {
+    font-size: 17px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.15s;
+    line-height: 1;
+}
+
+.tool-btn:hover {
+    opacity: 0.85;
+}
+
+.send-btn {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(30, 111, 255, 0.35);
+    transition: all 0.2s;
+    flex-shrink: 0;
+    align-self: flex-end;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(30, 111, 255, 0.45);
+}
+
+.send-btn:active {
+    transform: scale(0.93);
+}
+
+
+/* ════════════════════════════════
+   MOBILE (bottom nav, no sidebar)
+════════════════════════════════ */
+
+.mobile-topbar {
+    display: none;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, #3a9e5c 100%);
+    padding: 14px 16px 0;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-lg);
+}
+
+.mtb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mtb-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mtb-brand h1 {
+    font-family: 'Nunito', serif;
+    font-size: 20px;
+    color: var(--white);
+}
+
+.mtb-brand h1 span {
+    color: #a8e6be;
+}
+
+.mtb-right {
+    display: flex;
+    gap: 8px;
+}
+
+.mtb-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+    font-size: 16px;
+    transition: all 0.18s;
+    position: relative;
+}
+
+.mtb-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.mtb-btn .dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    border: 2px solid var(--green-deep);
+}
+
+.mtb-tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 12px 12px 0 0;
+}
+
+.mtb-tab {
+    flex: 1;
+    padding: 10px 0 11px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.18s;
+}
+
+.mtb-tab.active {
+    color: var(--white);
+    border-bottom-color: var(--amber);
+}
+
+.bottom-nav {
+    display: none;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    flex-shrink: 0;
+    box-shadow: 0 -2px 10px rgba(30, 48, 40, 0.08);
+}
+
+.bnav-row {
+    display: flex;
+}
+
+.bn-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 8px;
+    cursor: pointer;
+    color: var(--gray-400);
+    font-size: 10px;
+    font-weight: 700;
+    gap: 2px;
+    transition: color 0.15s;
+    position: relative;
+}
+
+.bn-item .bn-icon {
+    font-size: 21px;
+    transition: transform 0.18s;
+}
+
+.bn-item:hover .bn-icon {
+    transform: translateY(-2px);
+}
+
+.bn-item.active {
+    color: var(--green-mid);
+}
+
+.bn-badge {
+    position: absolute;
+    top: 8px;
+    right: 50%;
+    transform: translateX(10px);
+    min-width: 16px;
+    height: 16px;
+    background: #ef4444;
+    color: white;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid white;
+}
+
+
+/* Mobile chat overlay */
+
+.mobile-chat-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: var(--off-white);
+    flex-direction: column;
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.mobile-chat-overlay.show {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.mco-header {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+}
+
+.mco-back {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.mco-face {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.mco-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mco-name {
+    font-weight: 800;
+    font-size: 15px;
+    color: white;
+}
+
+.mco-status {
+    font-size: 11px;
+    color: #a8e6be;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mco-actions {
+    display: flex;
+    gap: 8px;
+}
+
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--green-deep);
+    color: white;
+    padding: 10px 22px;
+    border-radius: var(--r-md);
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 9999;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 360px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* ════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════ */
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none !important;
+    }
+    .topbar {
+        display: none !important;
+    }
+    .main {
+        width: 100%;
+    }
+    .convo-panel {
+        width: 100%;
+        border-right: none;
+    }
+    .chat-panel {
+        display: none;
+    }
+    .mobile-topbar {
+        display: block;
+    }
+    .bottom-nav {
+        display: block;
+    }
+    body {
+        flex-direction: column;
+        overflow: visible;
+    }
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+    .content-area {
+        overflow: visible;
+    }
+    .convo-list {
+        overflow: visible;
+        max-height: none;
+    }
+    .messages-area {
+        overflow: visible;
+    }
+    .chat-input-area {
+        position: sticky;
+        bottom: 0;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+    .sidebar {
+        width: var(--sidebar-collapsed);
+    }
+    .brand-name,
+    .sidebar-section,
+    .nav-label,
+    .nb,
+    .user-info {
+        display: none;
+    }
+    .sidebar-brand {
+        padding: 22px 14px 18px;
+    }
+    .nav-link {
+        margin: 2px 6px;
+        padding: 11px 10px;
+        justify-content: center;
+    }
+    .sidebar-footer {
+        padding: 12px 6px;
+    }
+    .user-card {
+        justify-content: center;
+        padding: 10px 6px;
+    }
+    .sidebar-toggle {
+        display: none;
+    }
+    .convo-panel {
+        width: 300px;
+    }
+}
+</style>
+
+</head>
+
+<body id="bodyEl">
+
+    <!-- ════════ SIDEBAR (desktop) ════════ -->
+    <aside class="sidebar" id="sidebarEl">
+        <div class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">◀</div>
+        <div class="sidebar-brand">
+            <div class="brand-icon">🌾</div>
+            <div class="brand-name">Agri<span>Chat</span></div>
+        </div>
+
+        <div class="sidebar-section">Navigation</div>
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+        </a>
+        <a class="nav-link" href="marketplace.html">
+            <span class="nav-icon">🛒</span><span class="nav-label">Market</span>
+            <span class="nb">3</span>
+        </a>
+        <a class="nav-link" href="storesPage.html">
+            <span class="nav-icon">🏪</span><span class="nav-label">Stores</span>
+        </a>
+        <a class="nav-link" href="crops.html">
+            <span class="nav-icon">🌱</span><span class="nav-label">Crops</span>
+        </a>
+        <a class="nav-link active" href="farmer-messages.html">
+            <span class="nav-icon">💬</span><span class="nav-label">Messages</span>
+            <span class="nb" id="sidebarBadge">3</span>
+        </a>
+
+        <a href="weatherPage.html" class="nav-link">
+            <span class="nav-icon">⛅</span><span class="nav-label">Weather</span>
+        </a>
+
+        <div class="sidebar-section">Tools</div>
+        <a class="nav-link" href="analyticsPage.html">
+            <span class="nav-icon">📊</span><span class="nav-label">Analytics</span>
+        </a>
+        <a class="nav-link" href="settingsPage.html">
+            <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+        </a>
+
+        <div class="sidebar-footer">
+            <div class="user-card" onclick="showToast('👤 Profile coming soon')">
+                <div class="user-avatar">👨‍🌾</div>
+                <div class="user-info">
+                    <div class="user-name">My Farm Account</div>
+                    <div class="user-role">🌾 Farmer · Davao</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ════════ MAIN CONTENT ════════ -->
+    <div class="main">
+
+        <!-- Desktop topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title">💬 Messages</div>
+                    <div class="topbar-sub">Communicate with farmers &amp; buyers</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="tb-btn" onclick="showToast('🔔 Notifications')">
+                    <div class="dot"></div>
+                    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 01-3.46 0" />
+          </svg>
+                </div>
+                <div class="tb-btn" onclick="showToast('📞 Call a contact')">
+                    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+          </svg>
+                </div>
+                <div class="tb-btn" onclick="showToast('⚙️ Settings')">
+                    <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+                </div>
+                <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#a0e0bb,#4caf71);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:2px solid rgba(255,255,255,0.3);" onclick="showToast('👤 Profile')">👨‍🌾</div>
+            </div>
+        </div>
+
+        <!-- Mobile topbar -->
+        <div class="mobile-topbar">
+            <div class="mtb-top">
+                <div class="mtb-brand">
+                    <div class="brand-icon" style="width:34px;height:34px;font-size:18px;">🌾</div>
+                    <h1>Harvest<span>Chat</span></h1>
+                </div>
+                <div class="mtb-right">
+                    <div class="mtb-btn" onclick="showToast('📞 Voice call')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+                    </div>
+                    <div class="mtb-btn" onclick="showToast('⚙️ Settings')">
+                        <div class="dot"></div>
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+            </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="mtb-tabs">
+                <div class="mtb-tab active" onclick="switchTab(this,'all')">All</div>
+                <div class="mtb-tab" onclick="switchTab(this,'farmers')">Farmers</div>
+                <div class="mtb-tab" onclick="switchTab(this,'buyers')">Buyers</div>
+                <div class="mtb-tab" onclick="switchTab(this,'groups')">Groups</div>
+            </div>
+        </div>
+
+        <!-- Content area: left list + right chat -->
+        <div class="content-area">
+
+            <!-- LEFT: conversation list -->
+            <div class="convo-panel">
+                <div class="tabs-row" id="desktopTabs">
+                    <div class="tab active" onclick="switchTab(this,'all')">All</div>
+                    <div class="tab" onclick="switchTab(this,'farmers')">Farmers</div>
+                    <div class="tab" onclick="switchTab(this,'buyers')">Buyers</div>
+                    <div class="tab" onclick="switchTab(this,'groups')">Groups</div>
+                </div>
+                <div class="search-area">
+                    <div class="search-box">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+                        <input type="text" id="searchInput" placeholder="Search farmers, buyers, crops…" oninput="filterConvos()">
+                    </div>
+                </div>
+                <div class="chips-row">
+                    <div class="chip active" onclick="filterChip(this,'all')">All</div>
+                    <div class="chip" onclick="filterChip(this,'unread')">🔴 Unread</div>
+                    <div class="chip" onclick="filterChip(this,'orders')">🛒 Orders</div>
+                    <div class="chip" onclick="filterChip(this,'delivery')">🚚 Delivery</div>
+                    <div class="chip" onclick="filterChip(this,'harvest')">🌽 Harvest</div>
+                    <div class="chip" onclick="filterChip(this,'pricing')">💰 Pricing</div>
+                </div>
+                <div class="convo-list" id="convoList"></div>
+            </div>
+
+            <!-- RIGHT: chat window -->
+            <div class="chat-panel" id="chatPanel">
+                <!-- Empty state -->
+                <div class="chat-empty" id="chatEmpty">
+                    <div class="ce-icon">💬</div>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a farmer or buyer from the list to start messaging</p>
+                </div>
+
+                <!-- Active chat (hidden until selected) -->
+                <div id="activeChatArea" style="display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0;">
+                    <div class="chat-header">
+                        <div class="ch-face" id="chatFace">🧑‍🌾
+                            <div class="ch-online" id="chatOnlineDot"></div>
+                        </div>
+                        <div class="ch-info">
+                            <div class="ch-name" id="chatName">—</div>
+                            <div class="ch-status" id="chatStatus">
+                                <span class="status-dot sd-green"></span> Online
+                            </div>
+                        </div>
+                        <div class="ch-actions">
+                            <div class="ch-btn" onclick="showToast('📞 Calling...')">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                            </div>
+                            <div class="ch-btn" onclick="showToast('📹 Video call coming soon')">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                            </div>
+                            <div class="ch-btn" onclick="showToast('ℹ️ Contact info')">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="messages-area" id="messagesArea"></div>
+
+                    <div class="typing-row" id="typingRow">
+                        <div class="b-avatar" id="typingAvatar">🧑‍🌾</div>
+                        <div class="typing-dots">
+                            <div class="td"></div>
+                            <div class="td"></div>
+                            <div class="td"></div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="quick-templates">
+                            <div class="tpl" onclick="fillTpl('✅ Order confirmed! Will deliver soon.')">Order confirmed</div>
+                            <div class="tpl" onclick="fillTpl('🌽 Harvest ready for pickup!')">Harvest ready</div>
+                            <div class="tpl" onclick="fillTpl('💰 Price updated. Please check.')">Price update</div>
+                            <div class="tpl" onclick="fillTpl('🚚 Delivery scheduled for tomorrow.')">Delivery update</div>
+                            <div class="tpl" onclick="fillTpl('📦 Stock available. Interested?')">Stock alert</div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-wrap">
+                                <textarea id="chatInput" placeholder="Type a message…" rows="1" oninput="autoResize(this)" onkeydown="handleEnter(event)"></textarea>
+                                <div class="input-toolbar">
+                                    <span class="tool-btn" onclick="showToast('📎 Attach file')">📎</span>
+                                    <span class="tool-btn" onclick="showToast('📸 Send photo')">📸</span>
+                                    <span class="tool-btn" onclick="showToast('🌽 Crop listing')">🌽</span>
+                                    <span class="tool-btn" onclick="showToast('📍 Share location')">📍</span>
+                                    <span class="tool-btn" onclick="showToast('🎤 Voice message')">🎤</span>
+                                </div>
+                            </div>
+                            <button class="send-btn" onclick="sendMessage()">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- end content-area -->
+
+        <!-- Mobile bottom nav -->
+        <div class="bottom-nav">
+            <div class="bnav-row">
+                <a class="bn-item" href="index.html">
+                    <span class="bn-icon">🏠</span><span>Home</span>
+                </a>
+                <a class="bn-item" href="marketplace.html">
+                    <span class="bn-icon">🛒</span><span>Market</span>
+                    <div class="bn-badge">3</div>
+                </a>
+                <a class="bn-item" href="storesPage.html">
+                    <span class="bn-icon">🏪</span><span>Stores</span>
+                </a>
+                <a class="bn-item" href="crops.html">
+                    <span class="bn-icon">🌱</span><span>Crops</span>
+                </a>
+                <a class="bn-item active" href="farmer-messages.html">
+                    <span class="bn-icon">💬</span><span>Chat</span>
+                    <div class="bn-badge" id="mobileBadge">3</div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+    <!-- end main -->
+
+    <!-- Mobile chat overlay -->
+    <div class="mobile-chat-overlay" id="mobileChatOverlay">
+        <div class="mco-header">
+            <div class="mco-back" onclick="closeMobileChat()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+            </div>
+            <div class="mco-face" id="mcoFace">🧑‍🌾</div>
+            <div class="mco-info">
+                <div class="mco-name" id="mcoName">—</div>
+                <div class="mco-status" id="mcoStatus">
+                    <span class="status-dot sd-green"></span> Online
+                </div>
+            </div>
+            <div class="mco-actions">
+                <div class="mtb-btn" onclick="showToast('📞 Calling...')">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+          </svg>
+                </div>
+                <div class="mtb-btn" onclick="showToast('ℹ️ Info')">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+                </div>
+            </div>
+        </div>
+        <div class="messages-area" id="mobileMessagesArea" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;"></div>
+        <div class="typing-row" id="mobileTypingRow" style="padding:0 16px 4px;">
+            <div class="b-avatar" id="mobileTypingAvatar">🧑‍🌾</div>
+            <div class="typing-dots">
+                <div class="td"></div>
+                <div class="td"></div>
+                <div class="td"></div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="quick-templates">
+                <div class="tpl" onclick="fillMobileTpl('✅ Order confirmed! Will deliver soon.')">Order confirmed</div>
+                <div class="tpl" onclick="fillMobileTpl('🌽 Harvest ready for pickup!')">Harvest ready</div>
+                <div class="tpl" onclick="fillMobileTpl('🚚 Delivery scheduled for tomorrow.')">Delivery update</div>
+                <div class="tpl" onclick="fillMobileTpl('💰 Price updated. Please check.')">Price update</div>
+            </div>
+            <div class="input-row">
+                <div class="input-wrap">
+                    <textarea id="mobileChatInput" placeholder="Type a message…" rows="1" oninput="autoResize(this)" onkeydown="handleMobileEnter(event)"></textarea>
+                    <div class="input-toolbar">
+                        <span class="tool-btn" onclick="showToast('📎 Attach')">📎</span>
+                        <span class="tool-btn" onclick="showToast('📸 Photo')">📸</span>
+                        <span class="tool-btn" onclick="showToast('🎤 Voice')">🎤</span>
+                    </div>
+                </div>
+                <button class="send-btn" onclick="sendMobileMessage()">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ─── DATA ───────────────────────────────────────────────
+        const conversations = [{
+            id: 0,
+            name: "AgriBot Assistant",
+            role: "bot",
+            emoji: "🤖",
+            lastMsg: "Hello! How can I help you today? 🌾",
+            time: "now",
+            unread: 1,
+            online: true,
+            tag: "orders",
+            botReplies: [
+                "Sure! I can help you with that. What crop are you selling? 🌱",
+                "Got it! How many kilos are available for this batch?",
+                "Great! What's your asking price per kilo? 💰",
+                "Noted! I'll list that in the marketplace. Do you need help setting up delivery? 🚚",
+                "No problem! You can also message buyers directly from the chat list. 😊",
+                "Is there anything else I can help you with today? 🌾",
+                "Salamat for using AgriChat! Let me know if you need anything else. 🙏",
+                "Sure thing! Feel free to ask me anything about your farm or orders. 👍",
+                "I can also help you check current market prices. Just ask! 📊",
+                "You're all set! Have a great harvest season! 🌽",
+            ],
+            botIndex: 0,
+            messages: [{
+                text: "Hello! I'm AgriBot, your farming assistant. How can I help you today? 🌾",
+                out: true,
+                time: new Date().toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            }]
+        }, {
+            id: 1,
+            name: "Arjhon Lee Sode",
+            role: "farmer",
+            emoji: "🧑‍🌾",
+            lastMsg: "Sana kapag pwede na, pwede pa.",
+            time: "2m ago",
+            unread: 2,
+            online: true,
+            tag: "delivery",
+            messages: [{
+                text: "Good morning! How are the tomatoes?",
+                out: false,
+                time: "9:00 AM"
+            }, {
+                text: "Morning! Tomatoes are looking great this batch 🍅",
+                out: true,
+                time: "9:02 AM"
+            }, {
+                text: "How many kilos can you prepare by tomorrow?",
+                out: false,
+                time: "9:05 AM"
+            }, {
+                text: "I can prepare 50 kilos by tomorrow morning, fresh picked!",
+                out: true,
+                time: "9:06 AM"
+            }, {
+                text: "Sana kapag pwede na, pwede pa.",
+                out: true,
+                time: "9:10 AM"
+            }, ]
+        }, {
+            id: 2,
+            name: "Robert Toto",
+            role: "farmer",
+            emoji: "👨‍🌾",
+            lastMsg: "Pwede bang tayo nalang?",
+            time: "3h ago",
+            unread: 1,
+            online: false,
+            tag: "harvest",
+            messages: [{
+                text: "Pedro, when will your corn be ready?",
+                out: false,
+                time: "7:00 AM"
+            }, {
+                text: "Still about a week away, maybe 7-8 days",
+                out: true,
+                time: "7:05 AM"
+            }, {
+                text: "Pwede bang tayo nalang?",
+                out: true,
+                time: "7:06 AM"
+            }, ]
+        }, {
+            id: 3,
+            name: "Maria Cruz",
+            role: "buyer",
+            emoji: "👩‍💼",
+            lastMsg: "Thank you for your order!",
+            time: "1h ago",
+            unread: 0,
+            online: true,
+            tag: "orders",
+            messages: [{
+                text: "Hi! I saw your listing for sweet corn 🌽",
+                out: false,
+                time: "8:00 AM"
+            }, {
+                text: "Hello Maria! Yes we have fresh sweet corn available",
+                out: true,
+                time: "8:05 AM"
+            }, {
+                text: "Can I order 30 kilos? What's the price per kilo?",
+                out: false,
+                time: "8:07 AM"
+            }, {
+                text: "₱45/kilo for sweet corn. Total would be ₱1,350",
+                out: true,
+                time: "8:10 AM",
+                crop: {
+                    name: "Sweet Corn",
+                    detail: "30 kg · Fresh harvest",
+                    price: "₱1,350.00",
+                    icon: "🌽"
+                }
+            }, {
+                text: "That's great! I'll take it. Please deliver to our market stall.",
+                out: false,
+                time: "8:15 AM"
+            }, {
+                text: "Thank you for your order!",
+                out: true,
+                time: "8:20 AM"
+            }, ]
+        }, {
+            id: 4,
+            name: "Ana Reyes",
+            role: "buyer",
+            emoji: "👩‍🍳",
+            lastMsg: "I can deliver on Thursday",
+            time: "1d ago",
+            unread: 0,
+            online: false,
+            tag: "delivery",
+            messages: [{
+                text: "Is Thursday delivery possible for the vegetables?",
+                out: false,
+                time: "Yesterday"
+            }, {
+                text: "I can deliver on Thursday",
+                out: true,
+                time: "Yesterday"
+            }, ]
+        }, {
+            id: 5,
+            name: "Barangay Farmers Group",
+            role: "group",
+            emoji: "🌾",
+            lastMsg: "Meeting tomorrow at 8AM about pricing",
+            time: "2h ago",
+            unread: 5,
+            online: true,
+            tag: "pricing",
+            messages: [{
+                text: "Good morning everyone! 🌅",
+                out: false,
+                time: "6:00 AM"
+            }, {
+                text: "Magandang umaga! How is everyone's harvest?",
+                out: true,
+                time: "6:10 AM"
+            }, {
+                text: "Meeting tomorrow at 8AM about pricing",
+                out: false,
+                time: "7:00 AM"
+            }, ]
+        }, {
+            id: 6,
+            name: "Roberto Tan",
+            role: "buyer",
+            emoji: "🧑‍💼",
+            lastMsg: "Can you supply eggplant weekly?",
+            time: "4h ago",
+            unread: 0,
+            online: true,
+            tag: "orders",
+            messages: [{
+                text: "Hello! I'm looking for a regular eggplant supplier 🍆",
+                out: false,
+                time: "5:00 AM"
+            }, {
+                text: "Can you supply eggplant weekly?",
+                out: false,
+                time: "5:01 AM"
+            }, ]
+        }, ];
+
+        let activeFilter = 'all',
+            activeTab = 'all',
+            currentId = null;
+        const isMobile = () => window.innerWidth <= 900;
+
+        // ─── RENDER LIST ─────────────────────────────────────────
+        function getList() {
+            let list = [...conversations];
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            if (q) list = list.filter(c => c.name.toLowerCase().includes(q) || c.lastMsg.toLowerCase().includes(q));
+            if (activeTab === 'farmers') list = list.filter(c => c.role === 'farmer');
+            if (activeTab === 'buyers') list = list.filter(c => c.role === 'buyer');
+            if (activeTab === 'groups') list = list.filter(c => c.role === 'group');
+            if (activeFilter === 'unread') list = list.filter(c => c.unread > 0);
+            else if (activeFilter !== 'all') list = list.filter(c => c.tag === activeFilter);
+            return list;
+        }
+
+        function renderList() {
+            const el = document.getElementById('convoList');
+            const list = getList();
+            if (!list.length) {
+                el.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;padding:40px 20px;color:var(--gray-400);text-align:center;"><div style="font-size:40px;margin-bottom:10px;opacity:0.4">💬</div><p style="font-size:13px;font-weight:600">No conversations found</p></div>`;
+                return;
+            }
+            el.innerHTML = list.map(c => `
+    <div class="convo-item ${c.unread > 0 ? 'unread' : ''} ${c.id === currentId ? 'active' : ''}"
+         onclick="openChat(${c.id})" id="ci-${c.id}">
+      <div class="ci-avatar">
+        <div class="ci-face">${c.emoji}</div>
+        ${c.online ? '<div class="ci-online"></div>' : ''}
+      </div>
+      <div class="ci-content">
+        <div class="ci-row1">
+          <div style="display:flex;align-items:center;min-width:0;flex:1">
+            <div class="ci-name">${c.name}</div>
+            <span class="role-tag ${c.role === 'farmer' ? 'rt-farmer' : c.role === 'buyer' ? 'rt-buyer' : c.role === 'bot' ? 'rt-bot' : 'rt-group'}">
+              ${c.role === 'farmer' ? 'Farmer' : c.role === 'buyer' ? 'Buyer' : c.role === 'bot' ? 'Bot' : 'Group'}
+            </span>
+          </div>
+          <div class="ci-time">${c.time}</div>
+        </div>
+        <div class="ci-row2">
+          <div class="ci-msg ${c.unread > 0 ? 'bold' : ''}">${c.lastMsg}</div>
+          ${c.unread > 0 ? `<div class="badge">${c.unread}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function filterConvos() { renderList(); }
+    function filterChip(el, f) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active'); activeFilter = f; renderList();
+    }
+    function switchTab(el, t) {
+      document.querySelectorAll('.tab,.mtb-tab').forEach(x => x.classList.remove('active'));
+      // activate all matching tabs (desktop + mobile)
+      document.querySelectorAll('.tab,.mtb-tab').forEach(x => { if (x.getAttribute('onclick') && x.getAttribute('onclick').includes(`'${t}'`)) x.classList.add('active'); });
+      activeTab = t; renderList();
+    }
+
+    // ─── OPEN CHAT ───────────────────────────────────────────
+    function openChat(id) {
+      const c = conversations.find(x => x.id === id);
+      if (!c) return;
+      currentId = id;
+      c.unread = 0;
+      updateBadges();
+      renderList();
+
+      if (isMobile()) { openMobileChat(c); return; }
+
+      // Desktop
+      document.getElementById('chatEmpty').style.display = 'none';
+      const aa = document.getElementById('activeChatArea');
+      aa.style.display = 'flex';
+      document.getElementById('chatFace').childNodes[0].nodeValue = c.emoji;
+      document.getElementById('chatOnlineDot').style.display = c.online ? 'block' : 'none';
+      document.getElementById('chatName').textContent = c.name;
+      document.getElementById('chatStatus').innerHTML = `<span class="status-dot ${c.online ? 'sd-green' : 'sd-gray'}"></span> ${c.online ? 'Online' : 'Offline'} · ${c.role.charAt(0).toUpperCase() + c.role.slice(1)}`;
+      document.getElementById('typingAvatar').textContent = c.emoji;
+      renderMessages('messagesArea', c.messages, c.emoji);
+      scrollBottom('messagesArea');
+    }
+
+    function openMobileChat(c) {
+      document.getElementById('mcoFace').textContent = c.emoji;
+      document.getElementById('mcoName').textContent = c.name;
+      document.getElementById('mcoStatus').innerHTML = `<span class="status-dot ${c.online ? 'sd-green' : 'sd-gray'}"></span> ${c.online ? 'Online' : 'Offline'} · ${c.role.charAt(0).toUpperCase() + c.role.slice(1)}`;
+      document.getElementById('mobileTypingAvatar').textContent = c.emoji;
+      renderMessages('mobileMessagesArea', c.messages, c.emoji);
+      document.getElementById('mobileChatOverlay').classList.add('show');
+      scrollBottom('mobileMessagesArea');
+    }
+    function closeMobileChat() { document.getElementById('mobileChatOverlay').classList.remove('show'); currentId = null; }
+
+    // ─── RENDER MESSAGES ─────────────────────────────────────
+    function renderMessages(areaId, msgs, emoji) {
+      const area = document.getElementById(areaId);
+      let html = `<div class="date-divider"><span>Today</span></div>`;
+      msgs.forEach(m => {
+        html += `<div class="bubble-row ${m.out ? '' : 'sent'}">
+      ${!m.out ? `<div class="b-avatar">${emoji}</div>` : ''}
+      <div>
+        <div class="bubble ${m.out ? 'bubble-out' : 'bubble-in'}">
+          ${m.text}
+          ${m.crop ? `<div class="crop-card">
+            <div class="cc-icon">${m.crop.icon}</div>
+            <div>
+              <div class="cc-name">${m.crop.name}</div>
+              <div class="cc-detail">${m.crop.detail}</div>
+              <div class="cc-price">${m.crop.price}</div>
+            </div>
+          </div>`: ''}
+          <span class="b-time">${m.time}</span>
+        </div>
+      </div>
+    </div>`;
+      });
+      area.innerHTML = html;
+    }
+
+    // ─── SEND MESSAGE ─────────────────────────────────────────
+    function sendMessage() {
+      const inp = document.getElementById('chatInput');
+      const text = inp.value.trim();
+      if (!text || !currentId) return;
+      const c = conversations.find(x => x.id === currentId);
+      const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      c.messages.push({ text, out: false, time });
+      c.lastMsg = text; c.time = 'just now';
+      renderMessages('messagesArea', c.messages, c.emoji);
+      inp.value = ''; inp.style.height = 'auto';
+      scrollBottom('messagesArea');
+      renderList();
+      simulateReply('messagesArea', c);
+    }
+    function sendMobileMessage() {
+      const inp = document.getElementById('mobileChatInput');
+      const text = inp.value.trim();
+      if (!text || !currentId) return;
+      const c = conversations.find(x => x.id === currentId);
+      const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      c.messages.push({ text, out: false, time });
+      c.lastMsg = text; c.time = 'just now';
+      renderMessages('mobileMessagesArea', c.messages, c.emoji);
+      inp.value = ''; inp.style.height = 'auto';
+      scrollBottom('mobileMessagesArea');
+      renderList();
+      simulateReply('mobileMessagesArea', c);
+    }
+
+    const replies = ['Thank you for the update! 🙏', 'Got it! I will check on my end.', 'Okay, sounds good!', 'Perfect! I will arrange the payment.', 'Great news! Looking forward to it. 🌾', 'Salamat! Will confirm tomorrow.', 'Noted. We will proceed 👍'];
+    function simulateReply(areaId, c) {
+      const tr = document.getElementById(areaId === 'messagesArea' ? 'typingRow' : 'mobileTypingRow');
+      tr.classList.add('show'); scrollBottom(areaId);
+      setTimeout(() => {
+        tr.classList.remove('show');
+        const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        let txt;
+        if (c.id === 0) {
+          // AgriBot uses scripted replies in order, then loops
+          txt = c.botReplies[c.botIndex % c.botReplies.length];
+          c.botIndex++;
+        } else {
+          txt = replies[Math.floor(Math.random() * replies.length)];
+        }
+        c.messages.push({ text: txt, out: true, time });
+        c.lastMsg = txt; c.time = 'just now';
+        renderMessages(areaId, c.messages, c.emoji);
+        scrollBottom(areaId); renderList();
+      }, 1200 + Math.random() * 800);
+    }
+
+    function handleEnter(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+    function handleMobileEnter(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMobileMessage(); } }
+    function fillTpl(t) { document.getElementById('chatInput').value = t; document.getElementById('chatInput').focus(); }
+    function fillMobileTpl(t) { document.getElementById('mobileChatInput').value = t; document.getElementById('mobileChatInput').focus(); }
+
+    // ─── UTILS ───────────────────────────────────────────────
+    function scrollBottom(id) { setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollTop = el.scrollHeight; }, 40); }
+    function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; }
+
+    function updateBadges() {
+      const total = conversations.reduce((s, c) => s + c.unread, 0);
+      ['mobileBadge', 'sidebarBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = total; el.style.display = total > 0 ? 'flex' : 'none'; }
+      });
+    }
+
+    let toastTm;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTm);
+      toastTm = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    let collapsed = false;
+    function toggleSidebar() {
+      collapsed = !collapsed;
+      document.getElementById('bodyEl').classList.toggle('collapsed', collapsed);
+      document.querySelector('.sidebar-toggle').textContent = collapsed ? '▶' : '◀';
+    }
+
+    // ─── INIT ─────────────────────────────────────────────────
+    renderList();
+    updateBadges();
+    </script>
+</body>
+
+</html>

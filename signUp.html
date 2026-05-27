@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100vh;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    background-image: linear-gradient(135deg, rgb(16, 101, 16), rgb(191, 233, 4));
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 40px 24px;
+}
+
+h1, h2, h3 {
+     font-family: 'Montserrat', sans-serif;
+     font-weight: 700;
+}
+
+p, label, input, button{
+     font-family: 'Montserrat', sans-serif;
+     font-weight: 400;
+}
+
+.agritechTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.agritechTitle .icons {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.agritechTitle i{
+    font-size: 28px;
+}
+
+.agritechTitle p {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.welcomeTxt h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333333;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    gap: 20px;
+}
+
+.container h2 {
+    text-align: center;
+    color: #333333;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 4px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nameFields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: none;
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.inputWrapper i {
+    font-size: 14px;
+    position: absolute;
+    left: 14px;
+    bottom: 13px;
+    color: #777777;
+}
+
+.inputWrapper input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border: 1.5px solid #dddddd;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.inputWrapper input:focus {
+    border-color: #2ecc40;
+}
+
+.createButton {
+    padding: 14px;
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    background-color: #27ae60;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in, transform 0.2s ease-in, box-shadow 0.2s ease-in;
+}
+
+.createButton:hover {
+    background-color: #2ecc40;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.22);
+}
+
+.question p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777777;
+    font-size: 14px;
+}
+
+.question a {
+    color: #27ae60;
+    font-weight: 600;
+    margin-left: 4px;
+    text-decoration: none;
+    transition: text-decoration 0.2s ease in;
+}
+
+.question a:hover {
+    text-decoration: underline;
+}
+
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Sign Up</title>
+</head>
+
+<body>
+    <header class="agritechTitle">
+        <div class="icons">
+            <i class="fa-solid fa-leaf"></i>
+            <i class="fa-solid fa-microchip"></i>
+        </div>
+        <h1>AGRITECH</h1>
+        <p>Smart Farming Platform</p>
+    </header>
+
+    <main class="container">
+        <div class="welcomeTxt">
+            <h2>Create Account</h2>
+        </div>
+
+        <form action="index.html" method="post">
+
+            <fieldset class="nameFields">
+                
+                <div class="inputWrapper">
+                    <label for="firstname">First Name</label>
+                    <i class="fa-solid fa-address-card"></i>
+                    <input type="text" id="firstname" placeholder="Enter your first name">
+                </div>
+
+                <div class="inputWrapper">
+                    <label for="middlename">Middle Name</label>
+                    <i class="fa-solid fa-address-card"></i>
+                    <input type="text" id="middlename" placeholder="Enter your middle name">
+                </div>
+
+                <div class="inputWrapper">
+                    <label for="lastname">Last Name</label>
+                    <i class="fa-solid fa-address-card"></i>
+                    <input type="text" id="lastname" placeholder="Enter your last name">
+                </div>
+            </fieldset>
+
+            <div class="inputWrapper">
+                <label for="email">Email or Phone</label>
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="Enter your email or phone">
+            </div>
+
+            <div class="inputWrapper">
+                <label for="password">Password</label>
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+
+
+           <button type="submit" class="createButton">Create Account</button>
+
+        </form>
+
+        <div class="question">
+            <p>Already have an account? <a href="login.html">Sign in here.</a></p>
+        </div>
+    </main>
+</body>
+
+</html>
